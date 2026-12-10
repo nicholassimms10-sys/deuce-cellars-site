@@ -1,8 +1,9 @@
-/* Deuce Cellars — Where to Buy: search, filters, "near me", and a self-drawn map of Oregon.
-   The map is drawn in the page itself (no map service), so it never needs an account or key. */
+/* Deuce Cellars — Where to Buy: search, filters, "near me", and a zoomable map.
+   The map uses Leaflet (vendor/leaflet). Street map tiles come from OpenStreetMap; if they can't load,
+   a plain outline of Oregon and Washington (js/map-shapes.js) stands in, so the map always works. */
 (function () {
   var LOCS = (window.DEUCE_LOCATIONS || []).map(function (l, i) { l.i = i; return l; });
-  var REGIONS = ['Portland', 'Portland suburbs & Vancouver', 'Willamette Valley', 'Oregon coast', 'Columbia Gorge', 'Central Oregon'];
+  var REGIONS = ['Portland', 'Portland suburbs & SW Washington', 'Willamette Valley', 'Oregon coast', 'Columbia Gorge', 'Central Oregon'];
 
   // Rough centre of each 3-digit ZIP area, used when a ZIP isn't on our list and online lookup isn't available
   var ZIP3 = {
@@ -14,11 +15,11 @@
     '991': [47.66, -117.43], '992': [47.66, -117.43], '993': [46.23, -119.10], '994': [46.42, -117.04]
   };
 
-  var state = { q: '', cat: 'all', origin: null, originLabel: '', view: 'oregon', selected: null };
+  var state = { q: '', cat: 'all', origin: null, originLabel: '', selected: null };
   var lastShown = [];
   var $ = function (id) { return document.getElementById(id); };
-  var list = $('loc-list'), status = $('loc-status'), svg = $('loc-map');
-  if (!list || !svg) return;
+  var list = $('loc-list'), status = $('loc-status'), mapEl = $('loc-map');
+  if (!list || !mapEl || !window.L) return;
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
@@ -36,6 +37,8 @@
     return 'https://www.google.com/maps/dir/?api=1&destination=' +
       encodeURIComponent(l.name + ', ' + l.street + ', ' + l.city + ', ' + l.state + ' ' + l.zip);
   }
+
+  function tel(l) { return 'tel:+1' + l.phone.replace(/\D/g, ''); }
 
   // ---- Filtering ---------------------------------------------------------
   function visible() {
@@ -55,7 +58,7 @@
       '<div class="loc-head"><h3>' + esc(l.name) + '</h3>' +
       '<span class="loc-type loc-type--' + l.cat + '">' + esc(l.type) + '</span></div>' +
       '<p class="loc-addr">' + esc(l.street) + '<br>' + esc(l.city + ', ' + l.state + ' ' + l.zip) + '</p>' +
-      '<div class="loc-foot"><a class="loc-phone" href="tel:+1' + l.phone.replace(/\D/g, '') + '">' + esc(l.phone) + '</a>' +
+      '<div class="loc-foot"><a class="loc-phone" href="' + tel(l) + '">' + esc(l.phone) + '</a>' +
       (dist != null ? '<span class="loc-dist">' + fmtMiles(dist) + '</span>' : '') +
       '<a class="loc-dir" href="' + esc(directions(l)) + '" target="_blank" rel="noopener">Directions</a></div>' +
       '</article>';
@@ -75,9 +78,8 @@
         if (!inR.length) return;
         html += '<h3 class="loc-region">' + esc(r) + ' <span>' + inR.length + '</span></h3>' + inR.map(function (l) { return card(l); }).join('');
       });
-      var label = state.cat === 'store' ? 'shops' : state.cat === 'restaurant' ? 'restaurants and bars' : 'locations';
-      status.textContent = items.length ? items.length + ' ' + (items.length === 1 ? label.replace(/s$/, '') : label) +
-        (state.q ? ' matching “' + state.q + '”' : '') : '';
+      var label = state.cat === 'store' ? 'Shops' : state.cat === 'restaurant' ? 'Restaurants and bars' : 'Locations';
+      status.textContent = items.length ? label + (state.q ? ' matching “' + state.q + '”' : '') : '';
     }
     if (!items.length) {
       html = '<p class="loc-empty">No matches for “' + esc(state.q) + '”. Try a city name, a ZIP code, or ' +
@@ -158,100 +160,106 @@
   list.addEventListener('mouseleave', function () { highlight(null); });
 
   // ---- Map ---------------------------------------------------------------
-  // Plain projection: x from longitude (scaled for Oregon's latitude), y from latitude
-  var K = Math.cos(45.5 * Math.PI / 180) * 100;
-  function px(lat, lng) { return [(lng + 125) * K, (47 - lat) * 100]; }
-  function path(pts, close) { return pts.map(function (p, i) { var q = px(p[0], p[1]); return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join('') + (close ? 'Z' : ''); }
+  var PORTLAND = L.latLngBounds([45.25, -123.12], [45.68, -122.40]);
+  // City names for the plain outline map (the street map has its own labels)
+  var CITIES = [['Portland', 45.52, -122.68], ['Vancouver, WA', 45.64, -122.66], ['Salem', 44.94, -123.03], ['Eugene', 44.05, -123.09],
+    ['Bend', 44.06, -121.31], ['Hood River', 45.71, -121.52], ['Cannon Beach', 45.89, -123.96], ['Pacific City', 45.20, -123.96],
+    ['McMinnville', 45.21, -123.20]];
 
-  var OREGON = [[46.26, -124.08], [46.18, -123.83], [46.19, -123.40], [46.12, -123.05], [45.98, -122.88], [45.86, -122.80],
-    [45.65, -122.76], [45.62, -122.70], [45.60, -122.55], [45.56, -122.39], [45.57, -122.10], [45.67, -121.89], [45.71, -121.52], [45.61, -121.18],
-    [45.67, -120.83], [45.72, -120.20], [45.85, -119.65], [45.92, -119.34], [46.00, -119.00], [46.00, -116.92], [45.82, -116.75],
-    [45.46, -116.56], [45.10, -116.85], [44.75, -117.05], [44.30, -117.20], [44.10, -116.95], [43.80, -117.03], [42.00, -117.03],
-    [42.00, -124.21], [42.40, -124.43], [42.75, -124.50], [43.10, -124.43], [43.40, -124.30], [43.70, -124.19], [44.00, -124.13],
-    [44.40, -124.10], [44.70, -124.06], [45.00, -124.01], [45.40, -123.97], [45.75, -123.96], [46.00, -123.93]];
-  var COLUMBIA = [[46.26, -124.08], [46.18, -123.83], [46.19, -123.40], [46.12, -123.05], [45.98, -122.88], [45.86, -122.80],
-    [45.65, -122.76], [45.62, -122.70], [45.60, -122.55], [45.56, -122.39], [45.57, -122.10], [45.67, -121.89], [45.71, -121.52]];
-  var WILLAMETTE = [[44.05, -123.09], [44.56, -123.26], [44.94, -123.04], [45.15, -123.05], [45.25, -123.00], [45.28, -122.92],
-    [45.30, -122.77], [45.35, -122.62], [45.41, -122.66], [45.52, -122.67], [45.58, -122.74], [45.65, -122.76]];
-  var LABELS = {
-    oregon: [['Portland', 45.60, -122.40], ['Salem', 44.94, -123.03], ['Eugene', 44.05, -123.09], ['Bend', 44.06, -121.31],
-      ['Hood River', 45.71, -121.52], ['Cannon Beach', 45.89, -123.96]],
-    portland: [['Portland', 45.565, -122.70, 'end'], ['Vancouver, WA', 45.66, -122.60], ['Beaverton', 45.485, -122.82, 'end'],
-      ['Lake Oswego', 45.41, -122.66], ['Oregon City', 45.35, -122.60], ['Wilsonville', 45.29, -122.78, 'end'],
-      ['Newberg', 45.31, -122.97], ['Forest Grove', 45.52, -123.11]]
+  // Whole zoom steps keep the street map crisp (half steps show faint seams between tiles)
+  var map = L.map(mapEl, { scrollWheelZoom: false, minZoom: 5, maxZoom: 18 });
+  map.attributionControl.setPrefix(false);
+
+  var outline = L.layerGroup([
+    L.geoJSON(window.DEUCE_MAP_SHAPES || null, {
+      interactive: false,
+      style: { color: '#7a1f2b', weight: 1.2, opacity: .7, fillColor: '#f8f2e4', fillOpacity: 1 }
+    }),
+    L.layerGroup(CITIES.map(function (c) {
+      return L.marker([c[1], c[2]], {
+        interactive: false, keyboard: false,
+        icon: L.divIcon({ className: 'map-city', html: '<span>' + esc(c[0]) + '</span>', iconSize: null })
+      });
+    }))
+  ]).addTo(map);
+
+  var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+  });
+  // Once the street map arrives, the plain outline steps aside
+  tiles.once('tileload', function () { mapEl.classList.add('has-tiles'); map.removeLayer(outline); });
+  tiles.addTo(map);
+
+  // Every spot gets its own pin (no grouping): a wine glass for shops, a knife and fork for restaurants
+  var dots = L.featureGroup().addTo(map);
+  var GLYPH = {
+    store: '<path d="M10.1 8.2h7.8c.3 3.9-1.3 6.3-3.9 6.3s-4.2-2.4-3.9-6.3z" fill="#fffdf8"/>' +
+      '<path d="M14 14.5v4.4M11.3 19.2h5.4" stroke="#fffdf8" stroke-width="1.6" stroke-linecap="round" fill="none"/>',
+    restaurant: '<path d="M9.6 8v3.4c0 1.2.8 2 1.9 2s1.9-.8 1.9-2V8M11.5 8v11.6" stroke="#fffdf8" stroke-width="1.5" stroke-linecap="round" fill="none"/>' +
+      '<path d="M17.4 19.6V8c1.8.8 2.6 3.3 2.4 6.6h-2.4" stroke="#fffdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#fffdf8"/>'
   };
-  function box(view) {      // [x, y, w, h] in map units
-    var a = view === 'portland' ? px(45.70, -123.20) : px(46.45, -124.75);
-    var b = view === 'portland' ? px(45.22, -122.32) : px(41.85, -116.30);
-    return [a[0], a[1], b[0] - a[0], b[1] - a[1]];
-  }
-  var NS = 'http://www.w3.org/2000/svg';
-  function el(name, attrs, parent) { var n = document.createElementNS(NS, name); for (var k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
-
-  var base = el('g', { 'class': 'map-base' }, svg);
-  el('path', { d: path(OREGON, true), 'class': 'map-land', 'vector-effect': 'non-scaling-stroke' }, base);
-  el('path', { d: path(COLUMBIA), 'class': 'map-river', 'vector-effect': 'non-scaling-stroke' }, base);
-  el('path', { d: path(WILLAMETTE), 'class': 'map-river', 'vector-effect': 'non-scaling-stroke' }, base);
-  var labelLayer = el('g', { 'class': 'map-labels' }, svg);
-  var dotLayer = el('g', { 'class': 'map-dots' }, svg);
-  var current = box('oregon'), dots = {};
-
-  function scale() { return current[2] / (svg.clientWidth || 600); }    // map units per screen pixel
-
-  function drawLabels() {
-    labelLayer.innerHTML = '';
-    var s = scale();
-    LABELS[state.view].forEach(function (t) {
-      var p = px(t[1], t[2]), end = t[3] === 'end';
-      var n = el('text', { x: p[0] + (end ? -8 : 8) * s, y: p[1] - 7 * s, 'font-size': 12 * s, 'stroke-width': 3 * s,
-        'text-anchor': end ? 'end' : 'start' }, labelLayer);
-      n.textContent = t[0];
+  function pin(l, on) {
+    var w = on ? 34 : 26, h = Math.round(w * 36 / 28);
+    return L.divIcon({
+      className: 'map-pin map-pin--' + l.cat + (on ? ' is-on' : ''),
+      html: '<svg viewBox="0 0 28 36" width="' + w + '" height="' + h + '" aria-hidden="true">' +
+        '<path class="map-pin-body" d="M14 34.6S3.4 22.6 3.4 14a10.6 10.6 0 0 1 21.2 0c0 8.6-10.6 20.6-10.6 20.6z"/>' +
+        GLYPH[l.cat] + '</svg>',
+      iconSize: [w, h], iconAnchor: [w / 2, h - 1], popupAnchor: [0, -h + 4]
     });
   }
+  function popup(l) {
+    return '<strong class="pop-name">' + esc(l.name) + '</strong><span class="pop-type">' + esc(l.type) + '</span>' +
+      esc(l.street) + '<br>' + esc(l.city + ', ' + l.state + ' ' + l.zip) +
+      '<span class="pop-links"><a href="' + tel(l) + '">' + esc(l.phone) + '</a>' +
+      '<a href="' + esc(directions(l)) + '" target="_blank" rel="noopener">Directions</a></span>';
+  }
 
+  var markers = {};
+  LOCS.forEach(function (l) {
+    var m = L.marker([l.lat, l.lng], { icon: pin(l, false), title: l.name + ' · ' + l.city, riseOnHover: true });
+    m.bindPopup(popup(l), { maxWidth: 260, autoPanPadding: [24, 24] });
+    m.on('click', function () { select(l.i, true); });
+    markers[l.i] = m;
+  });
+
+  var here = null, firstFit = true;
   function drawDots(shown) {
-    var on = {}; shown.forEach(function (l) { on[l.i] = true; });
-    var s = scale();
-    dotLayer.innerHTML = ''; dots = {};
-    // draw dimmed ones first so matches sit on top
-    LOCS.slice().sort(function (a, b) { return (on[a.i] ? 1 : 0) - (on[b.i] ? 1 : 0); }).forEach(function (l) {
-      var p = px(l.lat, l.lng);
-      var c = el('circle', {
-        cx: p[0], cy: p[1], r: (l.i === state.selected ? 8 : 5) * s, 'stroke-width': 1.5 * s,
-        'class': 'dot dot--' + l.cat + (on[l.i] ? '' : ' is-dim') + (l.i === state.selected ? ' is-on' : '')
-      }, dotLayer);
-      el('title', {}, c).textContent = l.name + ' · ' + l.city;
-      c.addEventListener('click', function () { select(l.i, true); });
-      dots[l.i] = c;
+    dots.clearLayers();
+    shown.forEach(function (l) { dots.addLayer(markers[l.i]); });
+    if (!state.origin && here) { map.removeLayer(here); here = null; }
+    if (!state.origin) fitShown(shown);
+  }
+  function fitShown(shown) {
+    if (!shown.length) return;
+    map.fitBounds(L.latLngBounds(shown.map(function (l) { return [l.lat, l.lng]; })), {
+      padding: [28, 28], maxZoom: 13, animate: !firstFit
     });
+    firstFit = false;
+    pressView(state.q || state.cat !== 'all' ? null : 'all');
+  }
+  function fitTo(pt) {
+    if (here) map.removeLayer(here);
+    here = L.circleMarker(pt, { radius: 8, color: '#fffdf8', weight: 3, fillColor: '#2f6f8f', fillOpacity: 1, interactive: false }).addTo(map);
+    var near = lastShown.slice(0, 5).map(function (l) { return [l.lat, l.lng]; });
+    map.fitBounds(L.latLngBounds(near.concat([pt])), { padding: [36, 36], maxZoom: 13 });
+    pressView(null);
   }
 
-  function setBox(b) { current = b; svg.setAttribute('viewBox', b.map(function (v) { return v.toFixed(2); }).join(' ')); }
-  function animateTo(view) {
-    state.view = view;
-    document.querySelectorAll('[data-view]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-view') === view ? 'true' : 'false'); });
-    var from = current.slice(), to = box(view), t0 = null;
-    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function step(t) {
-      if (t0 === null) t0 = t;
-      var k = reduce ? 1 : Math.min(1, (t - t0) / 450), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-      setBox(from.map(function (v, i) { return v + (to[i] - v) * e; }));
-      drawLabels(); drawDots(lastShown);
-      if (k < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  function inPortland(lat, lng) { return lat < 45.70 && lat > 45.22 && lng > -123.20 && lng < -122.32; }
-  function fitTo(pt) { var v = inPortland(pt[0], pt[1]) ? 'portland' : 'oregon'; if (v !== state.view) animateTo(v); }
-
+  var hovered = null;
   function highlight(i) {
-    Object.keys(dots).forEach(function (k) { dots[k].classList.toggle('is-hover', +k === i); });
-    if (i != null && dots[i]) dotLayer.appendChild(dots[i]);   // bring the hovered dot to the front
+    var old = hovered != null && markers[hovered] && markers[hovered].getElement();
+    if (old) old.classList.remove('is-hover');
+    hovered = i;
+    var el = i != null && markers[i] && markers[i].getElement();
+    if (el) el.classList.add('is-hover');
   }
   function select(i, fromMap) {
+    var prev = state.selected;
     state.selected = i;
-    var l = LOCS[i];
-    if (inPortland(l.lat, l.lng) && state.view !== 'portland') animateTo('portland'); else drawDots(lastShown);
+    if (prev != null && prev !== i && markers[prev]) markers[prev].setIcon(pin(LOCS[prev], false)).setZIndexOffset(0);
+    markers[i].setIcon(pin(LOCS[i], true)).setZIndexOffset(1000);
     list.querySelectorAll('.loc').forEach(function (c) { c.classList.toggle('is-on', +c.getAttribute('data-i') === i); });
     if (fromMap) {
       var c = document.getElementById('loc-' + i);
@@ -259,16 +267,34 @@
         // keep the list panel scrolling inside itself on desktop
         if (list.scrollHeight > list.clientHeight + 4) list.scrollTo({ top: c.offsetTop - list.offsetTop - 12, behavior: 'smooth' });
         else c.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        c.classList.add('is-on');
       }
+    } else {
+      // On phones the map sits above the list, so bring it into view first
+      if (window.matchMedia('(max-width: 900px)').matches) mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      // Zoom in to street level on the spot, then open its details
+      var ll = markers[i].getLatLng(), z = Math.max(map.getZoom(), 15);
+      if (map.getZoom() === z && map.getBounds().pad(-0.2).contains(ll)) markers[i].openPopup();
+      else { map.once('moveend', function () { markers[i].openPopup(); }); map.setView(ll, z); }
+      pressView(null);
     }
   }
 
+  // View buttons
+  function pressView(v) {
+    document.querySelectorAll('[data-view]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-view') === v ? 'true' : 'false'); });
+  }
   document.querySelectorAll('[data-view]').forEach(function (b) {
-    b.addEventListener('click', function () { animateTo(b.getAttribute('data-view')); });
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-view');
+      if (v === 'portland') { map.fitBounds(PORTLAND, { padding: [12, 12] }); pressView('portland'); }
+      else fitShown(lastShown);
+    });
   });
-  window.addEventListener('resize', function () { drawLabels(); drawDots(lastShown); });
+
+  // Scroll-wheel zoom only once someone clicks into the map, so the page still scrolls past it
+  map.on('click focus', function () { map.scrollWheelZoom.enable(); });
+  map.on('mouseout blur', function () { map.scrollWheelZoom.disable(); });
 
   document.querySelectorAll('[data-loc-count]').forEach(function (n) { n.textContent = LOCS.length; });
-  setBox(current); drawLabels(); render();
+  render();
 })();

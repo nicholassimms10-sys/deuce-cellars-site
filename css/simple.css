@@ -1,0 +1,224 @@
+/* Deuce, simplified.
+   White page, black type, tall heavy caps like the stencil on a barrel head.
+   No hairlines, outlines, frames, tape or paper grain: space does the separating.
+   Loaded after style.css; delete this file and its <link> to go back. */
+
+:root {
+  --paper: #ffffff;
+  --paper-2: #f3f1ee;      /* the one grey: product panels, form fields */
+  --paper-3: #d9d4cd;
+  --ink: #151211;
+  --ink-2: #4a4440;
+  --ink-3: #7a726c;
+  --night: #151211;
+  --night-2: #201b19;
+  --line: transparent;
+  --line-light: transparent;
+  --heavy: 800 1em/.92 var(--cond);
+}
+
+body { background: #fff; }
+body::after { content: none !important; }                 /* paper grain */
+.section--parchment { background: #fff; }
+.section--glow::before { content: none !important; }      /* cellar photo glow */
+.section--night { background: var(--night); }
+
+/* ---------- Type ---------- */
+.display, .h2, .hero-title, .caps-heading, .release-name, .quote {
+  font-family: var(--cond) !important; font-weight: 800 !important; font-style: normal;
+  text-transform: uppercase; letter-spacing: 0 !important; line-height: .92 !important;
+}
+.display { font-size: clamp(52px, 7.6vw, 120px) !important; }
+.h2, .caps-heading { font-size: clamp(40px, 5vw, 78px) !important; }
+.hero-title { font-size: clamp(52px, 6.6vw, 104px) !important; text-shadow: 0 2px 30px rgba(0, 0, 0, .3); }
+.release-name { font-size: clamp(44px, 5vw, 76px) !important; }
+.display em, .h2 em, .hero-title em { color: var(--wine); }
+.section--night .h2 em, .hero-title em, .page-hero .display em { color: #e9d9ac; }
+.release-name small {
+  font: 600 18px/1.2 var(--cond) !important; letter-spacing: .24em !important; text-transform: uppercase !important;
+  color: var(--ink-3); margin-top: 16px;
+}
+.quote { font-size: clamp(34px, 4.2vw, 64px) !important; max-width: 18ch; }
+.quote cite { color: var(--ink-3); }
+
+.eyebrow { font: 600 16px/1.2 var(--cond); letter-spacing: .26em; color: var(--ink-3); margin-bottom: 18px; }
+.section--night .eyebrow, .hero .eyebrow, .page-hero .eyebrow { color: rgba(255, 255, 255, .72); }
+.page-hero .eyebrow { font-size: 17px !important; letter-spacing: .26em !important; text-shadow: none; }
+.eyebrow--release { color: var(--wine); font-size: 17px; }
+.eyebrow--release::before, .page-hero .eyebrow::before, .hero-scene::before,
+.announce a::before, .purchase-note::before, .stat-row::before,
+.timeline::before, .timeline::after, .tile::after, .vt-tile::after, .drift figure::before { content: none !important; }
+
+.wine-name { font: 800 26px/1 var(--cond) !important; letter-spacing: .01em !important; }
+.wine-meta { letter-spacing: .18em; }
+.price { font: 800 28px/1 var(--cond) !important; color: var(--ink); }
+.facts b, .stat b, .name-tally b, .timeline b, .award b, .tile-year {
+  font-family: var(--cond) !important; font-weight: 800 !important; letter-spacing: -.01em !important;
+}
+.facts b { font-size: clamp(46px, 4.6vw, 72px) !important; line-height: .9; color: var(--ink) !important; }
+.stat b { font-size: clamp(88px, 10vw, 156px) !important; line-height: .85; }
+.name-tally b { font-size: clamp(88px, 10vw, 156px) !important; line-height: .85; }
+.timeline b { font-size: clamp(36px, 3.4vw, 48px) !important; color: var(--wine); }
+.award b { font-size: clamp(30px, 2.8vw, 40px) !important; text-transform: uppercase; }
+.loc h3 { font: 700 21px/1.15 var(--cond) !important; text-transform: uppercase; letter-spacing: .02em; }
+.hero-scene { font: 600 17px/1.3 var(--cond) !important; letter-spacing: .24em; text-transform: uppercase; color: #fff; }
+.hero-meta, .hero-count { display: none !important; }
+.split-media figcaption, .drift figcaption {
+  font: 600 16px/1.3 var(--cond) !important; letter-spacing: .18em !important; text-transform: uppercase !important;
+  color: var(--ink-3);
+}
+
+/* ---------- Buttons and links: solid, square, no outlines ---------- */
+.btn, .btn-ghost, .btn-light {
+  outline: 0 !important; border: 0 !important; border-radius: 0; min-height: 52px; padding: 17px 30px 16px;
+  background: var(--ink); color: #fff; font: 700 17px/1 var(--cond); letter-spacing: .2em;
+}
+.btn:hover { background: var(--wine); color: #fff; }
+.btn-ghost { background: var(--paper-2); color: var(--ink); }
+.btn-ghost:hover { background: var(--ink); color: #fff; }
+.btn-light { background: #fff; color: var(--ink); }
+.btn:focus-visible, .btn-ghost:focus-visible, .hero-link:focus-visible, .link-arrow:focus-visible {
+  outline: 2px solid var(--wine) !important; outline-offset: 3px !important;
+}
+.link-arrow { border-bottom: 0 !important; padding: 8px 0; font: 700 17px/1 var(--cond); letter-spacing: .2em; }
+.link-arrow::before { content: none !important; }
+.link-arrow::after { content: '\2192'; font-family: var(--sans); letter-spacing: 0; transition: transform .2s; }
+.link-arrow:hover::after { transform: translateX(4px); }
+.hero-link { border: 0 !important; outline: 0 !important; padding: 0; font-weight: 700; letter-spacing: .22em; }
+.hero-link--main { background: #fff; color: var(--ink); padding: 17px 28px 16px; }
+.hero-link--main:hover { background: var(--wine); color: #fff; }
+.award-link { outline: 0 !important; border: 0 !important; padding: 0 !important; }
+
+/* ---------- Header, announcement, footer ---------- */
+.announce { background: var(--ink); }
+.announce a span { border-bottom: 0; text-decoration: underline; text-underline-offset: 4px; }
+.site-header { background: rgba(255, 255, 255, .97) !important; border-bottom: 0 !important; box-shadow: none !important;
+  -webkit-backdrop-filter: none; backdrop-filter: none; }
+.site-nav a { background: none !important; border-bottom: 0 !important; font: 600 17px/1 var(--cond); letter-spacing: .22em; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--wine); }
+.nav-toggle { border: 0; }
+.site-footer { background: var(--ink); }
+.footer-legal { border: 0 !important; }
+
+/* ---------- No more rules between things ---------- */
+.section-head { border: 0 !important; padding-bottom: 0; }
+.facts, .facts div, .facts div + div { border: 0 !important; }
+.facts { gap: 12px 44px; margin: 34px 0; }
+.facts div, .facts div + div { padding: 0 !important; }
+.stat-row, .stat, .stat + .stat { border: 0 !important; }
+.method, .method div, .method div + div, .method div:nth-child(3) { border: 0 !important; }
+.timeline, .timeline li { border: 0 !important; }
+.timeline li { padding: 18px 0; }
+.contact-grid, .contact-grid > div + div { border: 0 !important; }
+.contact-grid a { border: 0 !important; text-decoration: underline; text-underline-offset: 4px; }
+.awards, .award + .award, .award:nth-child(odd), .award:nth-child(n+3) { border: 0 !important; }
+.name-tally, .name-tally div { border: 0 !important; }
+.name-tally div { padding: 6px 0; }
+.split-media figcaption { border: 0 !important; padding-top: 0; }
+.purchase-note { border: 0 !important; background: var(--paper-2); padding: 22px 26px; }
+.wine-buy { border: 0 !important; }
+
+/* ---------- Wines: the bottle on a plain grey panel ---------- */
+.tile--bottle, .section--parchment .tile--bottle { background: var(--paper-2) !important; }
+.tile-vintage, .release-vintage { display: none !important; }
+.tile-chip { border: 0 !important; background: transparent !important; }
+.tile--type .tile-frame { border: 0 !important; outline: 0 !important; box-shadow: none !important; }
+.tile > img, .tile--photo > img { box-shadow: none !important; }
+.release-stage--bottle { background: var(--paper-2) !important; }
+.release-hint { background: var(--ink); }
+.vt-tile { background: var(--paper-2) !important; background-image: none !important; color: var(--ink); }
+.vt-bottle figcaption { color: var(--ink-2) !important; }
+.vt-tile .vt-count, .vt-count { color: var(--ink-3); }
+
+/* ---------- Photos: plain, square-cornered, captioned underneath ---------- */
+.drift-section { background: #fff; }
+.drift figure { padding: 0 !important; background: none !important; box-shadow: none !important; transform: none !important; }
+.drift figcaption { position: static !important; margin-top: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.drift-row { padding: 20px 0 24px !important; }
+.video-toggle, .drift-toggle { border: 0 !important; background: rgba(21, 18, 17, .6); }
+
+/* ---------- Questions and forms: grey fields, no borders ---------- */
+.faq, .faq-item { border: 0 !important; }
+.faq-item { background: var(--paper-2); margin-bottom: 8px; padding: 0 26px; }
+.faq-item summary { font: 700 clamp(19px, 1.7vw, 23px)/1.2 var(--cond) !important; text-transform: uppercase; letter-spacing: .03em; }
+.list-form input, .finder-search input { border: 0 !important; border-radius: 0; background: var(--paper-2); }
+.list-form input:focus, .finder-search input:focus { box-shadow: none !important; outline: 2px solid var(--ink) !important; outline-offset: 0; }
+.chip { border: 0 !important; background: var(--paper-2); }
+.chip[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.near-me { border: 0 !important; background: var(--paper-2); }
+.loc { border: 0 !important; background: var(--paper-2); }
+.loc:hover { background: #ebe8e4; }
+.loc.is-on { box-shadow: none !important; background: #e6e1db; }
+.loc-phone { border: 0 !important; text-decoration: underline; text-underline-offset: 3px; }
+.lightbox-close { border: 0 !important; }
+
+/* Quieter award lines under the bottles; the medals on the bottles already say it */
+.wine-award, .wine-award a { color: var(--ink-3) !important; text-decoration: none !important; border: 0 !important; }
+.wine-award a:hover { color: var(--wine) !important; text-decoration: underline !important; }
+.loc-map, .finder-map { border: 0 !important; outline: 0 !important; box-shadow: none !important; }
+
+/* ---------- Nov 26 refinements ----------
+   Titles in normal case (bold condensed, not all caps); small labels keep their caps but with less spread so they read
+   larger; sections sit closer together. */
+.display, .h2, .hero-title, .caps-heading, .release-name, .quote,
+.wine-name, .loc h3, .faq-item summary, .award b, .timeline h3, .method b, .contact-grid h3 {
+  text-transform: none !important; letter-spacing: -.005em !important;
+}
+.display, .h2, .hero-title, .caps-heading, .release-name, .quote { font-weight: 700 !important; line-height: 1 !important; }
+.wine-name { font-weight: 700 !important; font-size: 28px !important; }
+.award b { font-weight: 700 !important; }
+.faq-item summary { font-weight: 700 !important; font-size: clamp(21px, 1.9vw, 25px) !important; }
+.timeline h3 { font: 700 23px/1.15 var(--cond) !important; }
+.loc h3 { font-size: 22px !important; }
+
+.eyebrow, .page-hero .eyebrow, .eyebrow--release, .hero-scene, .site-nav a, .btn, .btn-ghost, .btn-light,
+.link-arrow, .hero-link, .split-media figcaption, .drift figcaption, .release-name small, .wine-meta,
+.announce, .site-footer h4, .quote cite, .facts span, .stat span {
+  letter-spacing: .12em !important;
+}
+
+.section { padding: clamp(44px, 5.5vw, 84px) 0 !important; }
+.section--tight { padding: clamp(32px, 4vw, 56px) 0 !important; }
+.section:not(.section--night) + .section:not(.section--night) { padding-top: 0 !important; }
+.section-head { margin-bottom: clamp(22px, 2.6vw, 36px) !important; }
+.drift-row { padding: 12px 0 16px !important; }
+.method b, .contact-grid h3 { font: 700 23px/1.15 var(--cond) !important; }
+
+/* Shop: Deuce gear */
+.merch-list { list-style: none; margin: 24px 0 28px; padding: 0; display: grid; gap: 10px; font-size: 18px; line-height: 1.45; color: var(--ink-2); }
+.merch-list li { padding-left: 22px; position: relative; }
+.merch-list li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--wine); }
+
+/* ---------- Home video in a frame, not full screen (after K Vintners) ----------
+   The film sits in a wide box on the white page, with the headline and buttons inside it. */
+.hero {
+  width: min(1240px, calc(100% - 2 * max(16px, var(--gutter))));
+  margin: clamp(16px, 2.4vw, 32px) auto 0;
+  min-height: 0 !important;
+  height: clamp(440px, 66vh, 660px);
+}
+.hero .hero-content { max-width: none; padding: 0 clamp(24px, 4vw, 60px) clamp(32px, 5vh, 56px) !important; }
+.hero-title { font-size: clamp(44px, 5.6vw, 88px) !important; }
+.video-toggle { right: clamp(16px, 2vw, 26px) !important; bottom: clamp(16px, 2vw, 26px) !important; }
+@media (max-width: 600px) {
+  .hero { width: calc(100% - 32px); margin-top: 12px; height: auto; min-height: 520px !important; }
+}
+
+/* ---------- Why Deuce: the proof points right under the video (after Lujon) ---------- */
+.proof { padding-top: clamp(28px, 3.4vw, 48px) !important; }
+.proof .eyebrow { display: block; }
+.proof-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.proof-item { background: var(--paper-2); padding: clamp(22px, 2.4vw, 34px); display: flex; flex-direction: column; }
+.proof-item b { font: 800 clamp(64px, 6vw, 96px)/.85 var(--cond); color: var(--wine); letter-spacing: -.01em; }
+.proof-item h3 { font: 700 clamp(22px, 1.9vw, 26px)/1.1 var(--cond); margin: 12px 0 10px; color: var(--ink); }
+.proof-item p { font-size: 18px; line-height: 1.5; color: var(--ink-2); margin: 0 0 14px; }
+.proof-item .link-arrow { margin-top: auto; align-self: flex-start; color: var(--ink); }
+@media (max-width: 900px) { .proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .proof-grid { gap: 8px; }
+  .proof-item { padding: 18px 16px 16px; }
+  .proof-item b { font-size: 56px; }
+  .proof-item h3 { font-size: 20px; margin: 8px 0 10px; }
+  .proof-item p { display: none; }
+  .proof-item .link-arrow { font-size: 13px; letter-spacing: .08em !important; padding: 4px 0; line-height: 1.25; }
+}
