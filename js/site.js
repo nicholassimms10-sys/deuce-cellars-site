@@ -31,21 +31,43 @@
     if (D.purchaseMode === 'square' && item.squareLink) {
       return '<a class="btn" href="' + esc(item.squareLink) + '" target="_blank" rel="noopener">Buy now</a>';
     }
-    var body = "Hi Deuce Cellars,\n\nI'd like to reserve:\n" + label + (item.price ? ' — ' + money(item.price) : '') +
-      '\nQuantity: 1\n\nName:\nPhone:\n\nThank you!';
-    return '<a class="btn" href="' + esc(mailto('Reserve: ' + label, body)) + '">Reserve</a>';
+    var body = "Hi Deuce Cellars,\n\nI'd like to order:\n" + label + (item.price ? ' — ' + money(item.price) : '') +
+      '\nQuantity: 1\n\nShip to (city, state) or pickup:\nName:\nPhone:\n\nThank you!';
+    return '<a class="btn" href="' + esc(mailto('Order: ' + label, body)) + '">Order</a>';
   }
 
   // Bottle pictures have a large twin named *-lg.webp that opens on tap
   function largeImage(src) { return src.replace(/\.webp$/, '-lg.webp'); }
+  // Tapping a bottle opens a close-up of its label (images/bottles/label-YYYY.webp)
+  function labelImage(src) { return src.replace('/bottle-', '/label-'); }
 
   function tile(w) {
     var chip = '<span class="tile-chip">' + w.year + '</span>';
-    var award = w.award ? '<span class="tile-award">' + esc(w.award) + '</span>' : '';
+    // The vintage, set large and faint behind the bottle like a printed plate number
+    var big = '<span class="tile-vintage" aria-hidden="true">' + w.year + '</span>';
+    // Medals sit on the bottle like the stickers on a real one; awards without a medal picture show as a tag
+    var list = w.awards || [];
+    // An award with a published review links straight to it
+    var award = list.length ? '<span class="tile-awards">' + list.map(function (a) {
+      // A medal picture, a small round seal (for awards without artwork), or a plain tag
+      var round = a.medal || a.seal;
+      var badge = a.medal
+        ? '<img class="tile-medal" src="' + esc(a.medal) + '" alt="' + esc(a.name + ', ' + a.source) + '" width="500" height="500" loading="lazy">'
+        : a.seal
+          ? '<span class="tile-seal" role="img" aria-label="' + esc(a.name + ', ' + a.source) + '"><span class="tile-seal-num">' + esc(a.seal[0]) +
+            '</span><span class="tile-seal-sub">' + esc(a.seal[1] || '') + '</span></span>'
+          : esc(a.name) + (a.link ? ' <span aria-hidden="true">\u2197</span>' : '');
+      if (a.link) {
+        return '<a class="' + (round ? 'tile-medal-link' : 'tile-award tile-award--link') + '" href="' + esc(a.link) +
+          '" target="_blank" rel="noopener" title="' + esc(a.name + ' \u00b7 ' + a.source) + '">' + badge + '</a>';
+      }
+      return round ? badge : '<span class="tile-award">' + badge + '</span>';
+    }).join('') + '</span>' : '';
     if (w.image && w.image.indexOf('/bottles/') > -1) {
-      return '<button type="button" class="tile tile--bottle" data-zoom="' + esc(largeImage(w.image)) +
-        '" data-caption="' + esc(wineName(w) + ' · ' + w.region) + '" aria-label="Enlarge the ' + esc(wineName(w)) + ' bottle">' +
-        chip + award + '<img src="' + esc(w.image) + '" alt="' + esc(wineName(w)) + ' bottle" loading="lazy"></button>';
+      return '<div class="tile-holder"><button type="button" class="tile tile--bottle" data-zoom="' + esc(labelImage(w.image)) +
+        '" data-caption="' + esc(wineName(w) + ' · ' + w.region) + '" aria-label="See the ' + esc(wineName(w)) + ' label up close">' +
+        chip + big + '<span class="glass">' +
+        '<img src="' + esc(w.image) + '" alt="' + esc(wineName(w)) + ' bottle" loading="lazy"></span></button>' + award + '</div>';
     }
     if (w.image) {
       return '<div class="tile">' + chip + award +
@@ -64,7 +86,10 @@
       '<div class="wine-card__body">' +
       '<h3 class="wine-name">' + esc(wineName(w)) + '</h3>' +
       '<p class="wine-meta">' + esc(meta) + '</p>' +
-      (w.award ? '<p class="wine-award">' + esc(w.award + ' · ' + w.awardSource) + '</p>' : '') +
+      (w.awards || []).map(function (a) {
+        var text = esc(a.name + ' · ' + a.source);
+        return '<p class="wine-award">' + (a.link ? '<a href="' + esc(a.link) + '" target="_blank" rel="noopener">' + text + '</a>' : text) + '</p>';
+      }).join('') +
       (full && w.note ? '<p class="wine-note">' + esc(w.note) + '</p>' : '') +
       (w.limit ? '<p class="wine-limit">' + esc(w.limit) + '</p>' : '') +
       '<div class="wine-buy">' + priceTag(w) + buyButton(w) + '</div>' +
@@ -129,7 +154,7 @@
     document.querySelectorAll('[data-purchase-note]').forEach(function (el) {
       el.textContent = D.purchaseMode === 'square'
         ? 'The current release can be purchased through our secure Square checkout. To reserve library vintages and verticals, tap Reserve and we will reply by email to confirm availability. You must be 21 or older to purchase.'
-        : 'Tap Reserve and we will reply by email to confirm availability, then arrange payment and pickup at a Deuce Cellars event or private tasting. Quantities are very limited. You must be 21 or older to purchase.';
+        : 'To buy, tap Order or call ' + D.phone + '. We confirm availability by email or phone and take payment, then ship to you or set up a pickup. We ship to any state where it is legal to ship wine, and an adult 21 or older must sign for the delivery.';
     });
     document.querySelectorAll('[data-email]').forEach(function (el) {
       el.textContent = D.email;
@@ -186,6 +211,48 @@
       window.addEventListener(ev, kick, { once: true, passive: true });
     });
     v.addEventListener('playing', function () { show(false); });
+
+    // Scene captions: a short line under the footage that changes with each scene.
+    // The times (seconds into the video) and lines live in data-scenes on the video.
+    var cap = document.querySelector('.hero-scene span'), scenes = [];
+    try { scenes = JSON.parse(v.getAttribute('data-scenes') || '[]'); } catch (e) { scenes = []; }
+
+    // Scene counter in the corner ("02 — 05"), with a hairline that fills as the film plays
+    var countNow = document.querySelector('.hero-count-now'), countAll = document.querySelector('.hero-count-all'),
+        bar = document.querySelector('.hero-count b'), lines = [];
+    scenes.forEach(function (s) { if (lines.indexOf(s[1]) < 0) lines.push(s[1]); });
+    var two = function (n) { return (n < 10 ? '0' : '') + n; };
+    if (countAll && lines.length) countAll.textContent = two(lines.length);
+    var count = function () {
+      if (!countNow || !scenes.length) return;
+      var t = v.currentTime, line = scenes[0][1];
+      scenes.forEach(function (s) { if (t >= s[0]) line = s[1]; });
+      var n = two(lines.indexOf(line) + 1);
+      if (countNow.textContent !== n) countNow.textContent = n;
+    };
+    var fillRaf = 0;
+    var fill = function () {
+      fillRaf = 0;
+      if (bar && v.duration) bar.style.transform = 'scaleX(' + Math.min(1, v.currentTime / v.duration).toFixed(4) + ')';
+      if (!v.paused) fillRaf = requestAnimationFrame(fill);
+    };
+    v.addEventListener('timeupdate', count);
+    v.addEventListener('playing', function () { if (!fillRaf) fillRaf = requestAnimationFrame(fill); });
+    v.addEventListener('seeked', function () { count(); fill(); });
+    if (cap && scenes.length) {
+      var current = cap.textContent, swap = 0;
+      var pick = function () {
+        var t = v.currentTime, line = scenes[0][1];
+        scenes.forEach(function (s) { if (t >= s[0]) line = s[1]; });
+        if (line === current) return;
+        current = line;
+        clearTimeout(swap);
+        cap.parentNode.classList.add('is-out');
+        swap = setTimeout(function () { cap.textContent = line; cap.parentNode.classList.remove('is-out'); }, 400);
+      };
+      v.addEventListener('timeupdate', pick);
+      v.addEventListener('seeked', pick);
+    }
     b.addEventListener('click', function () {
       if (v.paused) { pausedByVisitor = false; play(); }
       else { pausedByVisitor = true; v.pause(); show(true); }
@@ -221,6 +288,291 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   }
 
+  // Around the world: photos drift edge to edge. Hover to stop them, drag or swipe
+  // to push them, tap one to see it larger.
+  function drift() {
+    // Visitors who ask for less motion get a slower drift; everyone gets the pause button
+    var pace = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.5 : 1;
+
+    document.querySelectorAll('[data-drift]').forEach(function (box) {
+      var toggle = box.querySelector('.drift-toggle');
+      var paused = false, hovering = false, started = false, raf = 0, last = 0;
+
+      var rows = [].map.call(box.querySelectorAll('.drift-row'), function (el) {
+        var track = el.querySelector('.drift-track');
+        return {
+          el: el, track: track, items: [].slice.call(track.children),
+          speed: +el.getAttribute('data-speed') || 30, dir: -1, x: 0, v: 0, w: 0,
+          press: null, dragging: false, justDragged: false
+        };
+      });
+
+      // Repeat the photos so there is always another set waiting off-screen
+      function fill(r) {
+        var copies = Math.round(r.track.children.length / r.items.length);
+        r.w = r.track.getBoundingClientRect().width / copies;
+        if (!r.w) return;
+        var need = Math.ceil(r.el.clientWidth / r.w) + 1;
+        for (; copies < need; copies++) {
+          r.items.forEach(function (item) {
+            var c = item.cloneNode(true), img = c.querySelector('img');
+            c.setAttribute('aria-hidden', 'true');
+            img.alt = '';
+            img.loading = 'eager';
+            r.track.appendChild(c);
+          });
+        }
+      }
+
+      function place(r) {
+        if (r.w) r.x = ((r.x % r.w) + r.w) % r.w - r.w;
+        r.track.style.transform = 'translate3d(' + r.x.toFixed(2) + 'px,0,0)';
+      }
+
+      function frame(now) {
+        var dt = Math.max(0, Math.min((now - last) / 1000, 0.05));
+        last = now;
+        rows.forEach(function (r) {
+          if (r.dragging) return;
+          var cruise = paused || hovering ? 0 : r.speed * pace * r.dir;
+          // Ease towards the cruising speed, so starts and pushes glide. Hovering settles
+          // quickly, but a row that has just been pushed still gets to glide first.
+          var ease = hovering && Math.abs(r.v) < 80 ? 7 : 1.5;
+          r.v += (cruise - r.v) * (1 - Math.exp(-dt * ease));
+          r.x += r.v * dt;
+          place(r);
+        });
+        raf = requestAnimationFrame(frame);
+      }
+
+      function run(on) {
+        if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+        if (!on && raf) { cancelAnimationFrame(raf); raf = 0; }
+      }
+
+      function show() {
+        if (!toggle) return;
+        toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        toggle.setAttribute('aria-label', paused ? 'Play photos' : 'Pause photos');
+      }
+
+      rows.forEach(function (r) {
+        r.el.addEventListener('pointerdown', function (e) {
+          if (e.button) return;
+          r.press = { id: e.pointerId, startX: e.clientX, lastX: e.clientX, lastT: e.timeStamp, vel: 0, moved: false };
+        });
+        r.el.addEventListener('pointermove', function (e) {
+          var p = r.press;
+          if (!p || e.pointerId !== p.id) return;
+          if (!p.moved) {
+            if (Math.abs(e.clientX - p.startX) < 6) return;
+            p.moved = true;
+            r.dragging = true;
+            r.el.setPointerCapture(e.pointerId);
+            r.el.classList.add('is-dragging');
+          }
+          var step = e.clientX - p.lastX, ms = Math.max(e.timeStamp - p.lastT, 1);
+          r.x += step;
+          place(r);
+          p.vel = 0.7 * (step / ms * 1000) + 0.3 * p.vel;
+          p.lastX = e.clientX;
+          p.lastT = e.timeStamp;
+        });
+        function release(e) {
+          var p = r.press;
+          if (!p || e.pointerId !== p.id) return;
+          r.press = null;
+          if (!p.moved) return;
+          r.dragging = false;
+          r.el.classList.remove('is-dragging');
+          // Let go while moving and the row glides on, then keeps drifting that way
+          r.v = e.timeStamp - p.lastT > 100 ? 0 : Math.max(-2600, Math.min(2600, p.vel));
+          if (Math.abs(r.v) > 60) r.dir = r.v > 0 ? 1 : -1;
+          r.justDragged = true;
+          setTimeout(function () { r.justDragged = false; }, 60);
+        }
+        r.el.addEventListener('pointerup', release);
+        r.el.addEventListener('pointercancel', release);
+        // A drag shouldn't count as tapping a photo
+        r.el.addEventListener('click', function (e) {
+          if (r.justDragged) { e.stopPropagation(); e.preventDefault(); }
+        }, true);
+        r.el.addEventListener('dragstart', function (e) { e.preventDefault(); });
+      });
+
+      box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hovering = true; });
+      box.addEventListener('pointerleave', function () { hovering = false; });
+      box.addEventListener('keydown', function (e) {
+        var push = e.key === 'ArrowRight' ? -900 : e.key === 'ArrowLeft' ? 900 : 0;
+        if (!push || e.target !== box) return;
+        e.preventDefault();
+        rows.forEach(function (r) { r.v += push; });
+      });
+      if (toggle) toggle.addEventListener('click', function () { paused = !paused; show(); });
+      window.addEventListener('resize', function () { if (started) rows.forEach(fill); }, { passive: true });
+
+      // Only move while on screen, and load the photos just before they're needed
+      function nearScreen(on) {
+        if (on && !started) {
+          started = true;
+          box.querySelectorAll('img').forEach(function (img) { img.loading = 'eager'; });
+          rows.forEach(fill);
+        }
+        run(on);
+      }
+      box.classList.add('is-live');
+      show();
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (seen) {
+          nearScreen(seen[seen.length - 1].isIntersecting);
+        }, { rootMargin: '400px 0px' }).observe(box);
+      } else {
+        nearScreen(true);
+      }
+    });
+  }
+
+  // Photos drift slowly as the page scrolls, like a camera moving across a print.
+  // Each photo moves its own way, and the movement trails the scroll a little so it feels physical.
+  function camera() {
+    var gentle = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var amp = gentle ? 0.35 : 1;
+    var ways = [[0, 1], [1, 0], [0, -1], [-1, 0]];
+    var shots = [];
+    document.querySelectorAll('.page-hero > img, .bigword > img, .split-media img, .release-stage > img.bg, .tile--photo > img').forEach(function (img, i) {
+      if (img.closest('.split-media') && !img.parentNode.classList.contains('cam')) {
+        var cam = document.createElement('div');
+        cam.className = 'cam';
+        img.parentNode.insertBefore(cam, img);
+        cam.appendChild(img);
+      }
+      img.classList.add('is-cam');
+      shots.push({ img: img, box: img.parentNode, way: ways[i % ways.length], now: null, seen: false, soft: !!img.closest('.page-hero') });
+    });
+    if (!shots.length) return;
+
+    // -1 when the photo is leaving the top of the screen, 1 when it is coming in at the bottom
+    function where(s) {
+      var r = s.box.getBoundingClientRect(), half = window.innerHeight / 2;
+      return Math.max(-1, Math.min(1, (r.top + r.height / 2 - half) / (half + r.height / 2)));
+    }
+    function place(s) {
+      // Page banners move half as far and are barely enlarged, so the big photo stays sharp
+      var k = s.soft ? 0.45 : 1;
+      var shift = 3 * amp * k * s.now;
+      var zoom = (s.soft ? 1.035 : 1.09) + 0.04 * amp * k * (1 - s.now) / 2;
+      s.img.style.transform = 'translate3d(' + (s.way[0] * shift).toFixed(3) + '%,' + (s.way[1] * shift).toFixed(3) + '%,0) scale(' + zoom.toFixed(4) + ')';
+    }
+    var raf = 0;
+    function frame() {
+      raf = 0;
+      var moving = false;
+      shots.forEach(function (s) {
+        if (!s.seen) return;
+        var to = where(s);
+        if (s.now === null) s.now = to;
+        s.now += (to - s.now) * 0.1;
+        if (Math.abs(to - s.now) > 0.0005) moving = true;
+        else s.now = to;
+        place(s);
+      });
+      if (moving) raf = requestAnimationFrame(frame);
+    }
+    function wake() { if (!raf) raf = requestAnimationFrame(frame); }
+    window.addEventListener('scroll', wake, { passive: true });
+    window.addEventListener('resize', wake, { passive: true });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (seen) {
+        seen.forEach(function (e) {
+          var s = shots.filter(function (x) { return x.box === e.target; })[0];
+          if (s) s.seen = e.isIntersecting;
+        });
+        wake();
+      }, { rootMargin: '120px 0px' });
+      shots.forEach(function (s) { io.observe(s.box); });
+    } else {
+      shots.forEach(function (s) { s.seen = true; });
+    }
+    shots.forEach(function (s) { s.now = where(s); place(s); });
+    wake();
+  }
+
+  // Headlines, photos and cards rise gently into place the first time they come on screen
+  function reveal() {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var sel = [
+      '.page-hero .wrap > *', 'main .section .eyebrow', 'main .section .h2', 'main .section .caps-heading',
+      'main .section .release-name', 'main .section-head > div > p', 'main .section .lede', '.section-head > .btn',
+      '.release-stage', '.facts', '.buy-row', '.award', '.wine-card', '.vertical-card', '.split-media', '.stat-row',
+      '.method > div', '.timeline li', '.contact-grid > div', '.quote', '.list-form', '.signup--cork .cork'
+    ].join(',');
+    var els = [].slice.call(document.querySelectorAll(sel)).filter(function (el) { return !el.closest('.lightbox, .age-gate, .rv'); });
+    var io = new IntersectionObserver(function (seen) {
+      seen.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (el) {
+      // Cards in a row follow one another, a beat apart
+      var i = 0, s = el.previousElementSibling;
+      while (s) { if (s.classList.contains('rv')) i++; s = s.previousElementSibling; }
+      el.style.setProperty('--rv-i', i % 4);
+      el.classList.add('rv');
+      io.observe(el);
+    });
+  }
+
+  // Story page: a line runs down the timeline as you read through the years
+  function timeline() {
+    var list = document.querySelector('.timeline');
+    if (!list) return;
+    var raf = 0;
+    function update() {
+      raf = 0;
+      var r = list.getBoundingClientRect();
+      var read = (window.innerHeight * 0.7 - r.top) / r.height;
+      list.style.setProperty('--read', Math.max(0, Math.min(1, read)).toFixed(4));
+    }
+    function wake() { if (!raf) raf = requestAnimationFrame(update); }
+    window.addEventListener('scroll', wake, { passive: true });
+    window.addEventListener('resize', wake, { passive: true });
+    update();
+  }
+
+  // The Deuce list: name and email go to the sign-up sheet, which adds them to the list,
+  // emails hello@deucecellars.com and sends the new member a confirmation.
+  // Until the sheet is connected (listSignup is empty), the form opens an email to us instead.
+  function deuceList() {
+    document.querySelectorAll('[data-list-form]').forEach(function (form) {
+      var status = form.querySelector('.list-status');
+      var button = form.querySelector('button');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        if (form.elements.website.value) return;              // a bot filled the hidden field
+        var name = form.elements.name.value.trim(), email = form.elements.email.value.trim();
+        function byEmail() {
+          location.href = mailto('Add me to the Deuce list',
+            "Hi Deuce Cellars,\n\nPlease add me to the Deuce list.\n\nName: " + name + "\nEmail: " + email + "\n");
+          status.textContent = 'Your email app should open with your details filled in. Send it and we’ll add you to the list.';
+        }
+        if (!D.listSignup) { byEmail(); return; }
+        button.disabled = true;
+        status.textContent = 'Adding you to the list…';
+        var body = new URLSearchParams({ name: name, email: email, page: location.pathname.split('/').pop() || 'index.html' });
+        fetch(D.listSignup, { method: 'POST', mode: 'no-cors', body: body }).then(function () {
+          form.classList.add('is-done');
+          status.textContent = 'You’re on the Deuce list. We’ve sent a confirmation to ' + email + '.';
+        }, function () {
+          button.disabled = false;
+          byEmail();
+        });
+      });
+    });
+  }
+
   function ageGate() {
     var ok = false;
     try { ok = localStorage.getItem('deuce-21') === 'yes'; } catch (e) {}
@@ -251,11 +603,23 @@
     });
   }
 
+  // "Why Deuce" on the home page: the number of places to find Deuce, counted from js/locations.js
+  function locCount() {
+    if (!window.DEUCE_LOCATIONS) return;
+    document.querySelectorAll('[data-loc-count]').forEach(function (el) { el.textContent = window.DEUCE_LOCATIONS.length; });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     renderWines();
+    locCount();
     nav();
     heroVideo();
     lightbox();
+    drift();
+    camera();
+    reveal();
+    timeline();
+    deuceList();
     ageGate();
     // The wine cards are added after the page loads, so re-do any #section jump once they're in
     var target = location.hash && document.getElementById(location.hash.slice(1));
