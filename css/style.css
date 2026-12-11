@@ -475,7 +475,7 @@ a.tile-award--link:hover { background: var(--wine-deep); }
 .drift-section { background: var(--night); padding: 8px 0; }
 .drift-row { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .drift-row::-webkit-scrollbar { display: none; }
-.drift.is-live .drift-row { overflow: hidden; }
+.drift.is-live .drift-row { overflow-x: scroll; overflow-y: hidden; scroll-behavior: auto; }
 .drift-row.is-dragging { cursor: grabbing; }
 .drift-track { display: flex; gap: var(--drift-gap); padding-right: var(--drift-gap); width: max-content; will-change: transform; }
 .drift figure { position: relative; flex: none; margin: 0; }
