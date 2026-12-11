@@ -26,14 +26,17 @@
     var label = isVertical ? item.name + ' (' + item.years.join(', ') + ')' : wineName(item);
     if (!isVertical && item.status === 'coming') {
       return '<a class="btn btn-ghost" href="' + esc(mailto('Notify me: ' + label,
-        "Hi Deuce Cellars,\n\nPlease let me know when the " + label + " is released.\n\nName:\n")) + '">Notify me</a>';
+        "Hi Deuce Cellars,\n\nPlease let me know when the " + label + " is released.\n\nName:\n")) +
+        '" data-notify="' + esc(label) + '">Notify me</a>';
     }
     if (D.purchaseMode === 'square' && item.squareLink) {
       return '<a class="btn" href="' + esc(item.squareLink) + '" target="_blank" rel="noopener">Buy now</a>';
     }
     var body = "Hi Deuce Cellars,\n\nI'd like to order:\n" + label + (item.price ? ' — ' + money(item.price) : '') +
       '\nQuantity: 1\n\nShip to (city, state) or pickup:\nName:\nPhone:\n\nThank you!';
-    return '<a class="btn" href="' + esc(mailto('Order: ' + label, body)) + '">Order</a>';
+    return '<a class="btn" href="' + esc(mailto('Order: ' + label, body)) + '" data-order="' + esc(label) + '"' +
+      (item.price ? ' data-price="' + item.price + '"' : '') + (item.limit ? ' data-limit="1"' : '') +
+      (isVertical ? ' data-set=""' : '') + '>Order</a>';
   }
 
   // Bottle pictures have a large twin named *-lg.webp that opens on tap
@@ -593,6 +596,157 @@
     });
   }
 
+  // Order and Notify me open a short form on the page, so nobody needs an email app.
+  // Answers go to Netlify Forms, which emails them to hello@deucecellars.com (Reply goes
+  // straight to the customer). Netlify only keeps fields listed in the hidden forms named
+  // "order" and "notify" at the bottom of wines.html: add any new field there too.
+  // If sending fails, the form stays filled in and says to call or email instead.
+  function orderForm() {
+    var sheet = null, lastFocus = null;
+
+    function close() {
+      if (!sheet) return;
+      sheet.remove(); sheet = null;
+      document.body.classList.remove('no-scroll');
+      if (lastFocus) lastFocus.focus();
+    }
+    function options(max) {
+      for (var i = 1, o = ''; i <= max; i++) o += '<option value="' + i + '">' + i + '</option>';
+      return o;
+    }
+    function trap() { return '<input class="list-trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">'; }
+    function fail(status, button) {
+      button.disabled = false;
+      status.innerHTML = 'Sorry, that didn’t go through. Please try again, or call <a href="tel:' + esc(D.phone.replace(/[^\d+]/g, '')) +
+        '">' + esc(D.phone) + '</a> or email <a href="mailto:' + esc(D.email) + '">' + esc(D.email) + '</a>.';
+    }
+
+    function open(t) {
+      var notify = t.hasAttribute('data-notify');
+      var item = t.getAttribute(notify ? 'data-notify' : 'data-order');
+      var price = +t.getAttribute('data-price') || 0, one = t.hasAttribute('data-limit');
+      var unit = t.hasAttribute('data-set') ? 'set' : 'bottle';
+      lastFocus = t;
+      sheet = document.createElement('div');
+      sheet.className = 'order-sheet';
+      sheet.setAttribute('role', 'dialog');
+      sheet.setAttribute('aria-modal', 'true');
+      sheet.setAttribute('aria-labelledby', 'order-title');
+      var head = '<button type="button" class="order-close" aria-label="Close">×</button>' +
+        '<p class="order-kicker">' + (notify ? 'Notify me' : 'Order') + '</p>' +
+        '<h2 id="order-title" class="order-title">' + esc(item) + '</h2>';
+      var body = notify
+        ? '<p class="order-lede">Leave your email and we’ll let you know when it’s released.</p>' +
+          '<label class="order-field"><span>Your name</span><input name="name" type="text" autocomplete="name"></label>' +
+          '<label class="order-field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>' +
+          trap() + '<button class="btn order-send" type="submit">Notify me</button>'
+        : (price ? '<p class="order-lede">' + money(price) + ' a ' + unit + '</p>' : '') +
+          '<div class="order-qty">' +
+            (one
+              ? '<p class="order-one">1 bottle <span>(limit 1 per guest)</span></p><input type="hidden" name="quantity" value="1">'
+              : '<label class="order-field order-field--qty"><span>' + (unit === 'set' ? 'Sets' : 'Bottles') + '</span>' +
+                '<select name="quantity">' + options(12) + '</select></label>') +
+            (price ? '<p class="order-total" aria-live="polite"></p>' : '') +
+          '</div>' +
+          '<label class="order-field"><span>Your name</span><input name="name" type="text" autocomplete="name" required></label>' +
+          '<label class="order-field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>' +
+          '<label class="order-field"><span>Phone <em>(optional)</em></span><input name="phone" type="tel" autocomplete="tel"></label>' +
+          '<fieldset class="order-choice"><legend>Delivery</legend>' +
+            '<label><input type="radio" name="delivery" value="Ship it to me" checked> Ship it to me</label>' +
+            '<label><input type="radio" name="delivery" value="I’ll pick it up"> I’ll pick it up</label></fieldset>' +
+          '<label class="order-field order-address"><span>Shipping address</span>' +
+            '<textarea name="address" rows="3" autocomplete="street-address" placeholder="Street, city, state, ZIP" required></textarea></label>' +
+          '<label class="order-field"><span>Anything else? <em>(optional)</em></span>' +
+            '<textarea name="notes" rows="2" placeholder="More wines, a gift note, a question"></textarea></label>' +
+          '<label class="order-check"><input type="checkbox" name="age" value="21 or older" required> I’m 21 or older</label>' +
+          trap() + '<button class="btn order-send" type="submit">Send order</button>' +
+          '<p class="order-fine">Nothing is charged now. We’ll email or call to confirm, take payment, then ship it or set up a pickup.</p>';
+      sheet.innerHTML = '<form class="order-card" novalidate>' + head + body +
+        '<p class="order-status" role="status" aria-live="polite"></p></form>';
+      document.body.appendChild(sheet);
+      document.body.classList.add('no-scroll');
+
+      var form = sheet.querySelector('form'), status = sheet.querySelector('.order-status'), button = sheet.querySelector('.order-send');
+      var total = sheet.querySelector('.order-total'), address = sheet.querySelector('.order-address');
+      function qty() { return form.elements.quantity ? +form.elements.quantity.value || 1 : 1; }
+      function sum() { if (total) total.innerHTML = 'Total <b>' + money(price * qty()) + '</b>'; }
+      function ship() {
+        if (!address) return;
+        var on = form.elements.delivery.value === 'Ship it to me';
+        address.hidden = !on;
+        form.elements.address.required = on;
+      }
+      sum(); ship();
+      form.addEventListener('change', function () { sum(); ship(); });
+      sheet.querySelector('.order-close').addEventListener('click', close);
+      sheet.addEventListener('keydown', function (e) {
+        if (e.key !== 'Tab') return;
+        var f = [].filter.call(sheet.querySelectorAll('button, input, select, textarea, a[href]'), function (el) {
+          return !el.disabled && el.tabIndex !== -1 && el.offsetParent !== null;
+        });
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        status.textContent = '';
+        if (!form.reportValidity()) return;
+        if (form.elements.website.value) return;                  // a bot filled the hidden field
+        var el = form.elements, name = el.name.value.trim();
+        var data = { 'form-name': notify ? 'notify' : 'order', wine: item, name: name, email: el.email.value.trim(),
+          page: location.pathname.split('/').pop() || 'index.html' };
+        if (notify) {
+          data.subject = 'Notify me: ' + item;
+        } else {
+          var n = qty(), line = n + ' × ' + item;
+          data.subject = 'Order: ' + line + ' from ' + name;
+          data.quantity = n;
+          data.price = price ? money(price) : 'Ask for price';
+          data.total = price ? money(price * n) : '';
+          data.phone = el.phone.value.trim();
+          data.delivery = el.delivery.value;
+          data.address = el.delivery.value === 'Ship it to me' ? el.address.value.trim() : '';
+          data.notes = el.notes.value.trim();
+          data.age = el.age.checked ? '21 or older' : '';
+        }
+        button.disabled = true;
+        status.textContent = 'Sending…';
+        fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(data).toString()
+        }).then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          var first = esc(name.split(' ')[0]);
+          form.innerHTML = head +
+            '<div class="order-done"><p class="order-thanks">' + (notify ? 'Thank you' + (first ? ', ' + first : '') + '.' : 'Thank you, ' + first + '.') + '</p>' +
+            (notify
+              ? '<p>We’ll email ' + esc(data.email) + ' when the ' + esc(item) + ' is released.</p>'
+              : '<p>Your order for <b>' + esc(line) + '</b>' + (data.total ? ' (' + data.total + ')' : '') + ' is in.</p>' +
+                '<p>We’ll email or call you soon to confirm, take payment and ' +
+                (data.delivery === 'Ship it to me' ? 'ship it to you' : 'set up your pickup') + '.</p>') +
+            '<button type="button" class="btn btn-ghost order-ok">Close</button></div>';
+          form.querySelector('.order-close').addEventListener('click', close);
+          form.querySelector('.order-ok').addEventListener('click', close);
+          form.querySelector('.order-ok').focus();
+        }).catch(function () { fail(status, button); });
+      });
+
+      var first = sheet.querySelector(notify ? 'input[name="name"]' : 'select, input[name="name"]');
+      (first || sheet.querySelector('.order-close')).focus();
+    }
+
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-order], [data-notify]');
+      if (!t) return;
+      e.preventDefault();
+      if (!sheet) open(t);
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  }
+
   function ageGate() {
     var ok = false;
     try { ok = localStorage.getItem('deuce-21') === 'yes'; } catch (e) {}
@@ -635,6 +789,7 @@
     nav();
     heroVideo();
     lightbox();
+    orderForm();
     drift();
     camera();
     reveal();
