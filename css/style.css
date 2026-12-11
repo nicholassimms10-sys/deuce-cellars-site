@@ -469,11 +469,11 @@ a.tile-award--link:hover { background: var(--wine-deep); }
 .method p { font-size:17px; color: var(--ink-2); margin: 0; }
 
 /* Around the world: photos drifting edge to edge */
-.drift { --drift-h: clamp(260px, 33vw, 480px); --drift-gap: 8px; position: relative; display: grid; gap: var(--drift-gap); width: 100%; }
+.drift { --drift-h: clamp(260px, 33vw, 480px); --drift-gap: 8px; position: relative; display: grid; gap: var(--drift-gap); width: 100%; overscroll-behavior-x: contain; }
 .drift--wall { --drift-h: clamp(220px, 27vw, 400px); }
 .drift:focus-visible { outline: 2px solid var(--paper); outline-offset: -4px; }
 .drift-section { background: var(--night); padding: 8px 0; }
-.drift-row { overflow-x: auto; scrollbar-width: none; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.drift-row { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .drift-row::-webkit-scrollbar { display: none; }
 .drift.is-live .drift-row { overflow: hidden; }
 .drift-row.is-dragging { cursor: grabbing; }
