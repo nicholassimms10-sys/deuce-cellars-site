@@ -303,7 +303,7 @@
         return {
           el: el, track: track, items: [].slice.call(track.children),
           speed: +el.getAttribute('data-speed') || 30, dir: -1, x: 0, v: 0, w: 0,
-          press: null, dragging: false, justDragged: false
+          press: null, dragging: false, justDragged: false, lastSl: 0, userT: 0
         };
       });
 
@@ -312,7 +312,7 @@
         var copies = Math.round(r.track.children.length / r.items.length);
         r.w = r.track.getBoundingClientRect().width / copies;
         if (!r.w) return;
-        var need = Math.ceil(r.el.clientWidth / r.w) + 1;
+        var need = Math.ceil(r.el.clientWidth / r.w) + 3;
         for (; copies < need; copies++) {
           r.items.forEach(function (item) {
             var c = item.cloneNode(true), img = c.querySelector('img');
@@ -324,16 +324,35 @@
         }
       }
 
+      // Each row is a real sideways-scrolling box, so a trackpad swipe or Shift + wheel scrolls
+      // it like any other page element (and the browser doesn't read the swipe as Back/Forward).
+      // The drift moves the same scroll position; a small transform keeps it smooth between pixels.
       function place(r) {
-        if (r.w) r.x = ((r.x % r.w) + r.w) % r.w - r.w;
-        r.track.style.transform = 'translate3d(' + r.x.toFixed(2) + 'px,0,0)';
+        if (!r.w) return;
+        r.x = ((r.x % r.w) + r.w) % r.w - 2 * r.w;
+        var pos = -r.x;
+        r.el.scrollLeft = Math.floor(pos);
+        r.lastSl = r.el.scrollLeft;
+        r.track.style.transform = 'translate3d(' + (r.lastSl - pos).toFixed(2) + 'px,0,0)';
+      }
+
+      // The visitor scrolled the row themselves: follow it, and hold the drift for a moment
+      function took(r, now) {
+        var d = r.el.scrollLeft - r.lastSl;
+        if (!r.w || r.dragging || Math.abs(d) < 0.01) return false;
+        r.x -= d;
+        r.v = 0;
+        r.dir = d > 0 ? -1 : 1;
+        r.userT = now;
+        place(r);
+        return true;
       }
 
       function frame(now) {
         var dt = Math.max(0, Math.min((now - last) / 1000, 0.05));
         last = now;
         rows.forEach(function (r) {
-          if (r.dragging) return;
+          if (r.dragging || took(r, now) || now - r.userT < 300) return;
           var cruise = paused || hovering ? 0 : r.speed * pace * r.dir;
           // Ease towards the cruising speed, so starts and pushes glide. Hovering settles
           // quickly, but a row that has just been pushed still gets to glide first.
@@ -398,23 +417,9 @@
           if (r.justDragged) { e.stopPropagation(); e.preventDefault(); }
         }, true);
         r.el.addEventListener('dragstart', function (e) { e.preventDefault(); });
+        r.el.addEventListener('scroll', function () { took(r, performance.now()); }, { passive: true });
       });
 
-      // Two-finger sideways swipes on a trackpad (or Shift + mouse wheel) slide the photos,
-      // instead of the browser treating the swipe as Back or Forward. Up/down still scrolls the page.
-      box.addEventListener('wheel', function (e) {
-        var dx = e.deltaX || (e.shiftKey ? e.deltaY : 0);
-        if (!dx || Math.abs(dx) < Math.abs(e.shiftKey ? 0 : e.deltaY)) return;
-        e.preventDefault();
-        if (e.deltaMode === 1) dx *= 32;
-        var hit = rows.filter(function (r) { return r.el.contains(e.target); });
-        (hit.length ? hit : rows).forEach(function (r) {
-          r.x -= dx;
-          r.v = 0;
-          r.dir = dx > 0 ? -1 : 1;
-          place(r);
-        });
-      }, { passive: false });
       box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hovering = true; });
       box.addEventListener('pointerleave', function () { hovering = false; });
       box.addEventListener('keydown', function (e) {
