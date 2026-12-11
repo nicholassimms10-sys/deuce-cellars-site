@@ -20,15 +20,17 @@
   [headers.values]
     Cache-Control = "public, max-age=2592000"
 
+# Scripts and styles: browsers check for a newer copy on every visit, so changes show at once.
+# Photos and video are kept 30 days: when replacing one, give it a new name or add ?v=... to its address.
 [[headers]]
   for = "/css/*"
   [headers.values]
-    Cache-Control = "public, max-age=86400, must-revalidate"
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
   for = "/js/*"
   [headers.values]
-    Cache-Control = "public, max-age=86400, must-revalidate"
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 # Old Duda page addresses, so links and search results keep working after launch.
 # /where-to-buy already resolves on Netlify (where-to-buy.html is served at /where-to-buy).
