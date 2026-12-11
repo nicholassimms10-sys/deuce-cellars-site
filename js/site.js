@@ -400,6 +400,21 @@
         r.el.addEventListener('dragstart', function (e) { e.preventDefault(); });
       });
 
+      // Two-finger sideways swipes on a trackpad (or Shift + mouse wheel) slide the photos,
+      // instead of the browser treating the swipe as Back or Forward. Up/down still scrolls the page.
+      box.addEventListener('wheel', function (e) {
+        var dx = e.deltaX || (e.shiftKey ? e.deltaY : 0);
+        if (!dx || Math.abs(dx) < Math.abs(e.shiftKey ? 0 : e.deltaY)) return;
+        e.preventDefault();
+        if (e.deltaMode === 1) dx *= 32;
+        var hit = rows.filter(function (r) { return r.el.contains(e.target); });
+        (hit.length ? hit : rows).forEach(function (r) {
+          r.x -= dx;
+          r.v = 0;
+          r.dir = dx > 0 ? -1 : 1;
+          place(r);
+        });
+      }, { passive: false });
       box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hovering = true; });
       box.addEventListener('pointerleave', function () { hovering = false; });
       box.addEventListener('keydown', function (e) {
