@@ -439,6 +439,7 @@ a.tile-award--link:hover { background: var(--wine-deep); }
 .vt-count { font:600 14px/1 var(--cond); letter-spacing: .2em; text-transform: uppercase; color: rgba(246, 242, 234, .6); }
 .vertical-card .wine-card__body .wine-buy { margin-top: auto; }
 .vertical-card .wine-note { margin-bottom: 16px; }
+.vertical-card .wine-note + .wine-limit { margin: -6px 0 16px; }
 
 .purchase-note {
   display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start;

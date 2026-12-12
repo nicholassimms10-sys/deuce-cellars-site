@@ -125,6 +125,7 @@
       '<div class="wine-card__body"><h3 class="wine-name">' + esc(v.name) + '</h3>' +
       '<p class="wine-meta">' + esc(v.years.join(' · ')) + '</p>' +
       '<p class="wine-note">' + esc(v.note) + '</p>' +
+      (v.limit ? '<p class="wine-limit">' + esc(v.limit) + '</p>' : '') +
       '<div class="wine-buy">' + priceTag(v) + buyButton(v, true) + '</div>' +
       '</div></article>';
   }
@@ -643,7 +644,7 @@
         : (price ? '<p class="order-lede">' + money(price) + ' a ' + unit + '</p>' : '') +
           '<div class="order-qty">' +
             (one
-              ? '<p class="order-one">1 bottle <span>(limit 1 per guest)</span></p><input type="hidden" name="quantity" value="1">'
+              ? '<p class="order-one">1 ' + unit + ' <span>(limit 1 per guest)</span></p><input type="hidden" name="quantity" value="1">'
               : '<label class="order-field order-field--qty"><span>' + (unit === 'set' ? 'Sets' : 'Bottles') + '</span>' +
                 '<select name="quantity">' + options(12) + '</select></label>') +
             (price ? '<p class="order-total" aria-live="polite"></p>' : '') +
