@@ -125,6 +125,7 @@
       '<div class="wine-card__body"><h3 class="wine-name">' + esc(v.name) + '</h3>' +
       '<p class="wine-meta">' + esc(v.years.join(' · ')) + '</p>' +
       '<p class="wine-note">' + esc(v.note) + '</p>' +
+      (v.limit ? '<p class="wine-limit">' + esc(v.limit) + '</p>' : '') +
       '<div class="wine-buy">' + priceTag(v) + buyButton(v, true) + '</div>' +
       '</div></article>';
   }
@@ -643,7 +644,7 @@
         : (price ? '<p class="order-lede">' + money(price) + ' a ' + unit + '</p>' : '') +
           '<div class="order-qty">' +
             (one
-              ? '<p class="order-one">1 bottle <span>(limit 1 per guest)</span></p><input type="hidden" name="quantity" value="1">'
+              ? '<p class="order-one">1 ' + unit + ' <span>(limit 1 per guest)</span></p><input type="hidden" name="quantity" value="1">'
               : '<label class="order-field order-field--qty"><span>' + (unit === 'set' ? 'Sets' : 'Bottles') + '</span>' +
                 '<select name="quantity">' + options(12) + '</select></label>') +
             (price ? '<p class="order-total" aria-live="polite"></p>' : '') +
@@ -660,7 +661,7 @@
             '<textarea name="notes" rows="2" placeholder="More wines, a gift note, a question"></textarea></label>' +
           '<label class="order-check"><input type="checkbox" name="age" value="21 or older" required> I’m 21 or older</label>' +
           trap() + '<button class="btn order-send" type="submit">Send order</button>' +
-          '<p class="order-fine">Nothing is charged now. We’ll email or call to confirm, take payment, then ship it or set up a pickup.</p>';
+          '<p class="order-fine"></p>';
       sheet.innerHTML = '<form class="order-card" novalidate>' + head + body +
         '<p class="order-status" role="status" aria-live="polite"></p></form>';
       document.body.appendChild(sheet);
@@ -668,13 +669,22 @@
 
       var form = sheet.querySelector('form'), status = sheet.querySelector('.order-status'), button = sheet.querySelector('.order-send');
       var total = sheet.querySelector('.order-total'), address = sheet.querySelector('.order-address');
+      var fine = sheet.querySelector('.order-fine');
       function qty() { return form.elements.quantity ? +form.elements.quantity.value || 1 : 1; }
-      function sum() { if (total) total.innerHTML = 'Total <b>' + money(price * qty()) + '</b>'; }
+      function shipping() { return !!form.elements.delivery && form.elements.delivery.value === 'Ship it to me'; }
+      // Shipping isn't priced on the site: the total says "+ shipping" and the cost is sent when the order is confirmed
+      function sum() {
+        if (total) total.innerHTML = 'Total <b>' + money(price * qty()) + '</b>' +
+          (shipping() ? ' <span class="order-plus">+ shipping</span>' : '');
+      }
       function ship() {
         if (!address) return;
-        var on = form.elements.delivery.value === 'Ship it to me';
+        var on = shipping();
         address.hidden = !on;
         form.elements.address.required = on;
+        fine.textContent = on
+          ? 'Nothing is charged now. Shipping is extra: we’ll email or call with the shipping cost, confirm your order and take payment, then ship it.'
+          : 'Nothing is charged now. We’ll email or call to confirm, take payment and set up your pickup.';
       }
       sum(); ship();
       form.addEventListener('change', function () { sum(); ship(); });
@@ -704,7 +714,7 @@
           data.subject = 'Order: ' + line + ' from ' + name;
           data.quantity = n;
           data.price = price ? money(price) : 'Ask for price';
-          data.total = price ? money(price * n) : '';
+          data.total = price ? money(price * n) + (shipping() ? ' + shipping' : '') : '';
           data.phone = el.phone.value.trim();
           data.delivery = el.delivery.value;
           data.address = el.delivery.value === 'Ship it to me' ? el.address.value.trim() : '';
@@ -725,8 +735,9 @@
             (notify
               ? '<p>We’ll email ' + esc(data.email) + ' when the ' + esc(item) + ' is released.</p>'
               : '<p>Your order for <b>' + esc(line) + '</b>' + (data.total ? ' (' + data.total + ')' : '') + ' is in.</p>' +
-                '<p>We’ll email or call you soon to confirm, take payment and ' +
-                (data.delivery === 'Ship it to me' ? 'ship it to you' : 'set up your pickup') + '.</p>') +
+                (data.delivery === 'Ship it to me'
+                  ? '<p>We’ll email or call you soon with the shipping cost, then confirm, take payment and ship it to you.</p>'
+                  : '<p>We’ll email or call you soon to confirm, take payment and set up your pickup.</p>')) +
             '<button type="button" class="btn btn-ghost order-ok">Close</button></div>';
           form.querySelector('.order-close').addEventListener('click', close);
           form.querySelector('.order-ok').addEventListener('click', close);

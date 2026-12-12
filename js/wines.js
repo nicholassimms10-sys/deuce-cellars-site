@@ -31,6 +31,7 @@
 
   Vertical sets have no price of their own. Each set adds up the
   bottle prices of the years listed, so it updates by itself.
+  A set with limit: 'Limit 1 per guest' can only be ordered one at a time.
 */
 window.DEUCE = {
   purchaseMode: 'reserve',
@@ -173,16 +174,19 @@ window.DEUCE = {
   verticals: [
     {
       name: 'The Vertical Library',
+      limit: 'Limit 1 per guest',
       years: [2011, 2012, 2014, 2016, 2017, 2018, 2019],
       note: 'One bottle of every older vintage we have left. Only a handful of sets exist.'
     },
     {
       name: 'The Early Years',
+      limit: 'Limit 1 per guest',
       years: [2011, 2012, 2014],
       note: 'The three oldest vintages in our library, side by side.'
     },
     {
       name: 'The Award Trio',
+      limit: 'Limit 1 per guest',
       years: [2017, 2018, 2019],
       note: 'Double Gold, 97 points and the 2019.'
     }
