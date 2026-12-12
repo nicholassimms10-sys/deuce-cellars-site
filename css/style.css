@@ -983,6 +983,8 @@ body::after {
 .order-one span { color: var(--ink-3); }
 .order-total { margin: 0 0 10px; font:600 16px/1 var(--cond); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
 .order-total b { margin-left: 6px; font:800 28px/1 var(--cond); letter-spacing: 0; color: var(--ink); }
+.order-total { text-align: right; }
+.order-plus { display: block; margin-top: 7px; font:600 16px/1 var(--cond); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
 .order-field { display: grid; gap: 6px; margin-top: 16px; }
 .order-field--qty { width: 120px; margin-top: 0; }
 .order-field > span, .order-choice legend { font:600 15px/1.2 var(--cond); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
