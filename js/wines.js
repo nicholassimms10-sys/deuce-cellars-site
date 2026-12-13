@@ -92,6 +92,7 @@ window.DEUCE = {
       year: 2016,
       status: 'library',
       price: 60,
+      limit: 'Limit 1 per guest',
       image: 'images/bottles/bottle-2016.webp',
       region: 'Walla Walla Valley',
       cases: 390,
