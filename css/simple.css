@@ -10,8 +10,8 @@
   --ink: #151211;
   --ink-2: #4a4440;
   --ink-3: #7a726c;
-  --night: #151211;
-  --night-2: #201b19;
+  --night: #3d0f19;        /* Deuce deep wine: every dark background (text stays --ink) */
+  --night-2: #4a1420;
   --line: transparent;
   --line-light: transparent;
   --heavy: 800 1em/.92 var(--cond);
@@ -71,11 +71,11 @@ body::after { content: none !important; }                 /* paper grain */
 /* ---------- Buttons and links: solid, square, no outlines ---------- */
 .btn, .btn-ghost, .btn-light {
   outline: 0 !important; border: 0 !important; border-radius: 0; min-height: 52px; padding: 17px 30px 16px;
-  background: var(--ink); color: #fff; font: 700 17px/1 var(--cond); letter-spacing: .2em;
+  background: var(--night); color: #fff; font: 700 17px/1 var(--cond); letter-spacing: .2em;
 }
 .btn:hover { background: var(--wine); color: #fff; }
 .btn-ghost { background: var(--paper-2); color: var(--ink); }
-.btn-ghost:hover { background: var(--ink); color: #fff; }
+.btn-ghost:hover { background: var(--night); color: #fff; }
 .btn-light { background: #fff; color: var(--ink); }
 .btn:focus-visible, .btn-ghost:focus-visible, .hero-link:focus-visible, .link-arrow:focus-visible {
   outline: 2px solid var(--wine) !important; outline-offset: 3px !important;
@@ -90,14 +90,14 @@ body::after { content: none !important; }                 /* paper grain */
 .award-link { outline: 0 !important; border: 0 !important; padding: 0 !important; }
 
 /* ---------- Header, announcement, footer ---------- */
-.announce { background: var(--ink); }
+.announce { background: var(--night); }
 .announce a span { border-bottom: 0; text-decoration: underline; text-underline-offset: 4px; }
 .site-header { background: rgba(255, 255, 255, .97) !important; border-bottom: 0 !important; box-shadow: none !important;
   -webkit-backdrop-filter: none; backdrop-filter: none; }
 .site-nav a { background: none !important; border-bottom: 0 !important; font: 600 17px/1 var(--cond); letter-spacing: .22em; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--wine); }
 .nav-toggle { border: 0; }
-.site-footer { background: var(--ink); }
+.site-footer { background: var(--night); }
 .footer-legal { border: 0 !important; }
 
 /* ---------- No more rules between things ---------- */
@@ -125,7 +125,7 @@ body::after { content: none !important; }                 /* paper grain */
 .tile--type .tile-frame { border: 0 !important; outline: 0 !important; box-shadow: none !important; }
 .tile > img, .tile--photo > img { box-shadow: none !important; }
 .release-stage--bottle { background: var(--paper-2) !important; }
-.release-hint { background: var(--ink); }
+.release-hint { background: var(--night); }
 .vt-tile { background: var(--paper-2) !important; background-image: none !important; color: var(--ink); }
 .vt-bottle figcaption { color: var(--ink-2) !important; }
 .vt-tile .vt-count, .vt-count { color: var(--ink-3); }
@@ -144,7 +144,7 @@ body::after { content: none !important; }                 /* paper grain */
 .list-form input, .finder-search input { border: 0 !important; border-radius: 0; background: var(--paper-2); }
 .list-form input:focus, .finder-search input:focus { box-shadow: none !important; outline: 2px solid var(--ink) !important; outline-offset: 0; }
 .chip { border: 0 !important; background: var(--paper-2); }
-.chip[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.chip[aria-pressed="true"] { background: var(--night); color: #fff; }
 .near-me { border: 0 !important; background: var(--paper-2); }
 .loc { border: 0 !important; background: var(--paper-2); }
 .loc:hover { background: #ebe8e4; }
@@ -222,3 +222,8 @@ body::after { content: none !important; }                 /* paper grain */
   .proof-item p { display: none; }
   .proof-item .link-arrow { font-size: 13px; letter-spacing: .08em !important; padding: 4px 0; line-height: 1.25; }
 }
+
+/* ---------- Deep wine on the screens that open over the page ---------- */
+.age-gate { background: rgba(61, 15, 25, .9); }
+.order-sheet { background: rgba(61, 15, 25, .78); }
+.order-choice label:has(input:checked) { background: var(--night); color: #fff; }
