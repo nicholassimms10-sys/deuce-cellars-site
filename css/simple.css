@@ -224,6 +224,7 @@ body::after { content: none !important; }                 /* paper grain */
 }
 
 /* ---------- Deep wine on the screens that open over the page ---------- */
-.age-gate { background: rgba(61, 15, 25, .9); }
+/* Age check keeps its original near-black backdrop and black button (Nick, Dec 14) */
+.age-gate .btn:not(.btn-ghost):not(:hover) { background: var(--ink); }
 .order-sheet { background: rgba(61, 15, 25, .78); }
 .order-choice label:has(input:checked) { background: var(--night); color: #fff; }
