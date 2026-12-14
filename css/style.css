@@ -159,6 +159,11 @@ p { margin: 0 0 1em; }
 }
 .hero > img, .hero > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 45%; }
 .hero > video { object-position: 50% 50%; }
+/* Cover photo over the video: shows while the footage loads (or while a phone holds autoplay), then fades away */
+.hero-cover { position: absolute; inset: 0; transition: opacity 1.4s ease; }
+.hero-cover img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.hero-cover.is-off { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .hero-cover { transition-duration: .01s; } }
 /* Pause / play for the hero video */
 .video-toggle, .drift-toggle {
   position: absolute; z-index: 2; right: max(16px, var(--gutter)); bottom: 22px;
