@@ -203,6 +203,18 @@
       b.setAttribute('aria-pressed', paused ? 'true' : 'false');
       b.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
     }
+    // Cover photo: stays up while the video loads (and while a phone holds autoplay), then fades into the
+    // footage once it is playing, at least 1.2 seconds after the page opens so it is seen.
+    var cover = document.querySelector('.hero-cover');
+    if (cover) {
+      var lift = function () {
+        setTimeout(function () {
+          cover.classList.add('is-off');
+          setTimeout(function () { if (cover.parentNode) cover.parentNode.removeChild(cover); }, 1600);
+        }, Math.max(0, 1200 - performance.now()));
+      };
+      if (!v.paused && v.readyState > 2) lift(); else v.addEventListener('playing', lift, { once: true });
+    }
     function play() {
       v.muted = true;
       var p = v.play();
@@ -246,6 +258,7 @@
     if (cap && scenes.length) {
       var current = cap.textContent, swap = 0;
       var pick = function () {
+        if (cover && cover.parentNode && !cover.classList.contains('is-off')) return;   // keep the cover's line until it fades
         var t = v.currentTime, line = scenes[0][1];
         scenes.forEach(function (s) { if (t >= s[0]) line = s[1]; });
         if (line === current) return;
