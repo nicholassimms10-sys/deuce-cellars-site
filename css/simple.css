@@ -225,3 +225,27 @@ body::after { content: none !important; }                 /* paper grain */
 
 /* The age check and order form keep their original near-black backdrops (Nick, Dec 14) */
 .order-choice label:has(input:checked) { background: var(--night); color: #fff; }
+
+/* ---------- Type, Dec 14: Caslon + Jost (Nick's pick) ----------
+   Titles and big numbers in Libre Caslon Text; labels, buttons, prices and body text in Jost. */
+:root {
+  --serif: 'Libre Caslon Text', Georgia, serif;
+  --cond: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+  --sans: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+}
+.display, .h2, .hero-title, .caps-heading, .release-name, .quote, .wine-name, .order-title, .age-card h2,
+.loc h3, .faq-item summary, .timeline h3, .method b, .contact-grid h3, .proof-item h3,
+.award b, .facts b, .stat b, .name-tally b, .timeline b, .tile-year, .proof-item b {
+  font-family: var(--serif) !important; font-weight: 700 !important; letter-spacing: -.01em !important;
+}
+.wine-name { font-size: 25px !important; }
+.order-title { text-transform: none; }
+/* Caslon numbers and Jost bold are wider than the old condensed type: these keep phone rows inside the screen */
+@media (max-width: 600px) {
+  .facts b { font-size: 36px !important; }
+  .price--soon { font-size: 18px !important; letter-spacing: .06em; }
+  .wine-name { font-size: 22px !important; }
+  .wine-meta, .wine-award, .wine-limit { font-size: 13px !important; letter-spacing: .06em !important; }
+  .wine-grid, .wine-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wine-buy .btn { white-space: normal; letter-spacing: .06em !important; padding-inline: 10px; }
+}
