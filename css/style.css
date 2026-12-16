@@ -960,15 +960,6 @@ body::after {
 .name-tally b { font: 400 clamp(64px, 7.4vw, 108px)/.9 var(--serif); color: #e9d9ac; min-width: 2.3ch; letter-spacing: -.02em; }
 .name-tally span { font: 600 clamp(17px, 1.5vw, 20px)/1.2 var(--cond); letter-spacing: .16em; text-transform: uppercase; color: rgba(246, 242, 234, .72); }
 
-/* Our Story: questions people ask (plain HTML, readable without scripts) */
-.faq { border-top: 1px solid var(--line); max-width: 920px; }
-.faq-item { border-bottom: 1px solid var(--line); }
-.faq-item summary { cursor: pointer; list-style: none; position: relative; padding: 22px 48px 22px 0; font: 400 clamp(20px, 2vw, 26px)/1.25 var(--serif); color: var(--ink); }
-.faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary::after { content: '+'; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font: 400 30px/1 var(--sans); color: var(--wine); }
-.faq-item[open] summary::after { content: '\2013'; }
-.faq-item summary:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
-.faq-item p { margin: 0 0 24px; max-width: 70ch; font-size: 18px; line-height: 1.6; color: var(--ink-2); }
 
 /* Order and Notify me: the short form that opens over the page (built in js/site.js) */
 .order-sheet {

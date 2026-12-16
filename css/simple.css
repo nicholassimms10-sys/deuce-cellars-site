@@ -137,10 +137,7 @@ body::after { content: none !important; }                 /* paper grain */
 .drift-row { padding: 20px 0 24px !important; }
 .video-toggle, .drift-toggle { border: 0 !important; background: rgba(21, 18, 17, .6); }
 
-/* ---------- Questions and forms: grey fields, no borders ---------- */
-.faq, .faq-item { border: 0 !important; }
-.faq-item { background: var(--paper-2); margin-bottom: 8px; padding: 0 26px; }
-.faq-item summary { font: 700 clamp(19px, 1.7vw, 23px)/1.2 var(--cond) !important; text-transform: uppercase; letter-spacing: .03em; }
+/* ---------- Forms: grey fields, no borders ---------- */
 .list-form input, .finder-search input { border: 0 !important; border-radius: 0; background: var(--paper-2); }
 .list-form input:focus, .finder-search input:focus { box-shadow: none !important; outline: 2px solid var(--ink) !important; outline-offset: 0; }
 .chip { border: 0 !important; background: var(--paper-2); }
@@ -161,13 +158,12 @@ body::after { content: none !important; }                 /* paper grain */
    Titles in normal case (bold condensed, not all caps); small labels keep their caps but with less spread so they read
    larger; sections sit closer together. */
 .display, .h2, .hero-title, .caps-heading, .release-name, .quote,
-.wine-name, .loc h3, .faq-item summary, .award b, .timeline h3, .method b, .contact-grid h3 {
+.wine-name, .loc h3, .award b, .timeline h3, .method b, .contact-grid h3 {
   text-transform: none !important; letter-spacing: -.005em !important;
 }
 .display, .h2, .hero-title, .caps-heading, .release-name, .quote { font-weight: 700 !important; line-height: 1 !important; }
 .wine-name { font-weight: 700 !important; font-size: 28px !important; }
 .award b { font-weight: 700 !important; }
-.faq-item summary { font-weight: 700 !important; font-size: clamp(21px, 1.9vw, 25px) !important; }
 .timeline h3 { font: 700 23px/1.15 var(--cond) !important; }
 .loc h3 { font-size: 22px !important; }
 
@@ -234,7 +230,7 @@ body::after { content: none !important; }                 /* paper grain */
   --sans: 'Jost', 'Helvetica Neue', Arial, sans-serif;
 }
 .display, .h2, .hero-title, .caps-heading, .release-name, .quote, .wine-name, .order-title, .age-card h2,
-.loc h3, .faq-item summary, .timeline h3, .method b, .contact-grid h3, .proof-item h3,
+.loc h3, .timeline h3, .method b, .contact-grid h3, .proof-item h3,
 .award b, .facts b, .stat b, .name-tally b, .timeline b, .tile-year, .proof-item b {
   font-family: var(--serif) !important; font-weight: 700 !important; letter-spacing: -.01em !important;
 }

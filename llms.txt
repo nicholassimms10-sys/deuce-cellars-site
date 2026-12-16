@@ -45,6 +45,6 @@
 - Home: https://www.deucecellars.com/
 - Shop the wines: https://www.deucecellars.com/wines.html
 - Where to buy: https://www.deucecellars.com/where-to-buy.html
-- Our story (with frequently asked questions): https://www.deucecellars.com/story.html
+- Our story: https://www.deucecellars.com/story.html
 - Deuce around the world: https://www.deucecellars.com/world.html
 - Contact: https://www.deucecellars.com/visit.html
