@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample A · Deuce Cellars — Walla Walla Reserve Syrah</title>
+<meta name="description" content="Deuce Cellars makes one wine: a Reserve Syrah from Moonlight Vineyard in the Walla Walla Valley, aged nearly three years in Missouri oak. A few hundred cases a year.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="icon" href="icon-192.png?v=2" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/simple.css">
+<style>
+html,body{height:100%}body{margin:0;display:flex;flex-direction:column;height:100dvh;overflow:hidden;background:#1a0a0d}
+.site-header{flex:none;position:relative}main{flex:1;min-height:0;position:relative;overflow:hidden;color:#fff}
+.mini{flex:none;display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:9px 28px;background:#1a0a0d;color:#d8c7bf;font:400 14px/1.5 var(--sans)}
+.mini a,.mini button{color:#fff;background:none;border:0;font:inherit;padding:0;margin-left:18px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+main h2,main h1{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;margin:0}
+.panel{position:absolute;z-index:5;background:#fff;color:var(--ink);padding:34px 38px;overflow:auto;font:400 18px/1.55 var(--sans);animation:in .45s cubic-bezier(.2,.8,.2,1)}
+.panel[hidden],.p[hidden]{display:none}.panel h2{font-size:clamp(28px,2.7vw,40px);line-height:1.12;margin:0 0 18px;padding-right:62px;outline:0;text-wrap:balance}
+.panel p{margin:0 0 14px}.panel .x{position:absolute;right:26px;top:32px;background:none;border:0;font:500 16px var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:var(--ink);padding:8px;z-index:1}
+.nums b{font:700 30px var(--serif);color:var(--wine);margin:0 3px 0 0}.nums b:not(:first-child){margin-left:14px}
+.go{display:flex;align-items:center;gap:20px;margin:20px 0}.go .price{font:700 32px var(--serif)}
+.pic{width:100%;height:min(30vh,260px);object-fit:cover;object-position:50% 25%;display:block;margin-bottom:18px}
+.medals{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:14px}.medals li{display:flex;gap:16px;align-items:center}.medals img{width:62px;height:62px;object-fit:contain}.medals span{color:var(--ink-2)}.medals b{display:block;font:700 19px var(--serif);color:var(--ink)}
+.phs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}.ph{position:relative;padding:0;border:0;cursor:zoom-in;height:min(18vh,150px)}.ph img{width:100%;height:100%;object-fit:cover;display:block}.ph span{position:absolute;left:8px;bottom:6px;color:#fff;font:500 14px var(--sans);text-shadow:0 1px 6px #000}
+.panel .list-form{display:grid;gap:10px}
+:focus-visible{outline:3px solid #e9d9ac;outline-offset:3px}.panel :focus-visible{outline-color:var(--wine)}
+@keyframes in{from{transform:translateX(40px);opacity:0}}
+@media(max-width:800px){.mini{padding:8px 18px;font-size:13px}.mini span:first-child{display:none}.mini span{display:flex;justify-content:space-between;width:100%}.mini a,.mini button{margin:0;padding:6px 0}
+.panel{padding:24px 22px;font-size:17px}.panel .x{right:14px;top:16px}@keyframes in{from{transform:translateY(40px);opacity:0}}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.film,.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bg{opacity:0;transform:scale(1.05);transition:opacity .6s,transform 1.6s}.bg.on{opacity:1;transform:none}
+#bg-wine{object-position:50% 40%}#bg-world,#bg-name{object-position:50% 40%}
+main::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,6,9,.78),rgba(20,6,9,.35) 55%,rgba(20,6,9,.1));pointer-events:none}
+.menu{position:absolute;z-index:3;inset:0 auto 0 0;padding:clamp(18px,4vh,48px) clamp(20px,5vw,76px);display:flex;flex-direction:column;justify-content:center;transition:opacity .3s}
+.menu h1{font-size:clamp(18px,1.7vw,24px);font-weight:400;margin-bottom:clamp(10px,2.4vh,26px);color:#f0dfc0;line-height:1.3}
+.menu button{display:block;text-align:left;background:none;border:0;color:#fff;cursor:pointer;font:700 clamp(34px,min(5.4vw,9.4vh),84px)/1.13 var(--serif);letter-spacing:-.02em;padding:.02em 0;transition:color .25s,transform .35s,opacity .25s}
+.menu:hover button,.menu:focus-within button,[data-open] .menu button{opacity:.55}.menu button:hover,.menu button:focus-visible,.menu button[aria-expanded=true]{opacity:1!important;color:#f3d48f;transform:translateX(14px)}
+.pause{position:absolute;z-index:3;right:28px;bottom:22px;color:#fff;background:rgba(20,6,9,.55);border:0;font:500 15px var(--sans);padding:10px 16px;cursor:pointer}[data-open] .pause{display:none}
+.panel{right:0;top:0;bottom:0;width:min(470px,42vw)}
+@media(max-width:800px){main::after{background:linear-gradient(rgba(20,6,9,.35),rgba(20,6,9,.72))}.menu{inset:0;justify-content:flex-end;padding-bottom:74px}.menu button{font-size:clamp(34px,min(12vw,7.2vh),56px)}.pause{right:auto;left:20px;bottom:16px}.panel{width:auto;left:0;top:auto;max-height:78%}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="./" aria-label="Deuce Cellars home"><img src="images/logo.webp" alt="Deuce Cellars" width="800" height="246"></a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span></button>
+    <nav class="site-nav" aria-label="Main">
+      <a href="wines.html">Shop</a>
+      <a href="where-to-buy.html">Where to Buy</a>
+      <a href="story.html">Our Story</a>
+      <a href="world.html">Around the World</a>
+      <a href="visit.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<main><video class="film" autoplay muted loop playsinline poster="video/deuce-hero-cover-2026.webp"><source src="video/deuce-hero-2026-1080p.mp4" type="video/mp4" media="(min-width: 901px), (orientation: landscape)"><source src="video/deuce-hero-2026-phone.mp4" type="video/mp4"></video><img class="bg" id="bg-wine" src="images/studio-pour.webp" alt=""><img class="bg" id="bg-name" src="images/leon-laurie.webp" alt=""><img class="bg" id="bg-oak" src="images/barrel-2011.webp" alt=""><img class="bg" id="bg-awards" src="images/tasting.webp" alt=""><img class="bg" id="bg-world" src="images/world/french-alps.webp" alt=""><img class="bg" id="bg-find" src="images/fireplace.webp" alt="">
+<div class="menu"><h1>Big, luscious Washington Syrah.<br>Where do you want to start?</h1><button type="button" data-open="wine" aria-expanded="false">The wine</button><button type="button" data-open="name" aria-expanded="false">The name</button><button type="button" data-open="oak" aria-expanded="false">The barrel</button><button type="button" data-open="awards" aria-expanded="false">The medals</button><button type="button" data-open="world" aria-expanded="false">The travels</button><button type="button" data-open="find" aria-expanded="false">Find a bottle</button></div><button type="button" class="pause">Pause film</button><aside class="panel" id="panel" aria-live="polite" hidden><button type="button" class="x" aria-label="Close">Close</button><div class="p" id="p-wine" hidden><h2 tabindex="-1">The 2020 Reserve Syrah</h2><p>A tiny harvest — only 96 cases. Boysenberry, white chocolate, cigar box and a hint of cinnamon. Beautiful fruit, an elegant wine.</p><p class="nums"><b>96</b> cases <b>30</b> months in oak <b>14.9%</b> alcohol</p><div class="go"><span class="price">$45</span><a class="btn" href="mailto:hello@deucecellars.com?subject=Order%3A%202020%20Reserve%20Syrah" data-order="2020 Reserve Syrah" data-price="45">Order the 2020</a></div><p><a class="link-arrow" href="wines.html#library">Older vintages, 2011 to 2019</a></p></div><div class="p" id="p-name" hidden><h2 tabindex="-1">“Sounds like Deuce to me.”</h2><p>In 2007 some friends came out to Walla Walla to see the vineyard. Someone asked what exactly they had out there.</p><p>“Well,” Leon said, “it’s two acres. Just Laurie and me, and there are two Syrah varietals.”</p><p>From the front seat, Bill King said, “Sounds like Deuce to me.”</p><p><a class="link-arrow" href="story.html">The rest of the story</a></p></div><div class="p" id="p-oak" hidden><h2 tabindex="-1">Three times as long in the barrel</h2><p class="nums"><b>30-36</b> months for Deuce</p><p class="nums"><b>12</b> months for a typical red</p><p>Every barrel comes from The Oak Cooperage in Higbee, Missouri. Whole berries, open bins, punched down by hand, never filtered. Then we wait.</p><p><a class="link-arrow" href="story.html#method">How Deuce is made</a></p></div><div class="p" id="p-awards" hidden><h2 tabindex="-1">Judged blind</h2><ul class="medals"><li><img src="images/awards/savornw-2025-97.webp" alt=""><span><b>97 points, Best of Class</b>2018 · SavorNW 2025</span></li><li><img src="images/awards/sfc-2025-gold.webp" alt=""><span><b>Gold</b>2018 · San Francisco Chronicle 2025</span></li><li><img src="images/awards/sfc-2024-double-gold.webp" alt=""><span><b>Double Gold</b>2017 · San Francisco Chronicle 2024</span></li><li><img src="images/awards/winemaker-challenge-2023-gold.webp" alt=""><span><b>Gold</b>2017 · Winemaker Challenge 2023</span></li></ul><p><a class="link-arrow" href="wines.html#library">Order the 2017 or 2018</a></p></div><div class="p" id="p-world" hidden><h2 tabindex="-1">It gets around</h2><div class="phs"><button type="button" class="ph" data-zoom="images/world/french-alps.webp" data-caption="French Alps"><img src="images/world/french-alps.webp" alt="Deuce in the French Alps" loading="lazy"><span>French Alps</span></button><button type="button" class="ph" data-zoom="images/world/times-square.webp" data-caption="Times Square"><img src="images/world/times-square.webp" alt="Deuce with costumed characters in Times Square" loading="lazy"><span>Times Square</span></button><button type="button" class="ph" data-zoom="images/world/south-korea.webp" data-caption="South Korea"><img src="images/world/south-korea.webp" alt="Deuce with a South Korean flag" loading="lazy"><span>South Korea</span></button><button type="button" class="ph" data-zoom="images/world/venice.webp" data-caption="Venice"><img src="images/world/venice.webp" alt="Deuce on the Grand Canal" loading="lazy"><span>Venice</span></button></div><p>Friends keep packing a bottle and sending back proof.</p><p><a class="link-arrow" href="world.html">See everywhere it’s been</a></p></div><div class="p" id="p-find" hidden><h2 tabindex="-1">Pour it tonight</h2><p>Deuce is at 50 shops and restaurants in Oregon and SW Washington, from Portland to the coast, the Gorge and Bend.</p><div class="go"><a class="btn" href="where-to-buy.html">Open the map</a></div><p>Not nearby? Order from us and we’ll ship where it’s legal.</p></div><div class="p" id="p-list" hidden><h2 tabindex="-1">The Deuce list</h2><p>New releases, Deuce Days and library offers, a few times a year.</p><form class="list-form" data-list-form><label class="sr-only" for="list-name">Your name</label><input id="list-name" name="name" type="text" autocomplete="name" placeholder="Your name"><label class="sr-only" for="list-email">Email address</label><input id="list-email" name="email" type="email" autocomplete="email" placeholder="Email address" required><input class="list-trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" type="submit">Join the list</button><p class="list-status" role="status" aria-live="polite"></p></form></div></aside></main>
+<footer class="mini"><span>© 2026 Deuce Cellars · Bottled at Five Star Cellars, Walla Walla · 21 and older</span><span><button type="button" data-open="list">Join the Deuce list</button> <a href="tel:+15032018868">(503) 201-8868</a> <a href="https://www.instagram.com/deucecellarssyrah/">Instagram</a></span></footer>
+<script src="js/wines.js"></script>
+<script src="js/site.js"></script>
+<script>
+var panel=document.getElementById('panel'),last;
+function openP(k,btn){last=btn||last;panel.hidden=true;panel.offsetWidth;panel.querySelectorAll('.p').forEach(function(p){p.hidden=p.id!=='p-'+k});panel.hidden=false;panel.scrollTop=0;document.body.dataset.open=k;
+document.querySelectorAll('[data-open]').forEach(function(b){b.setAttribute('aria-expanded',b.dataset.open===k)});panel.querySelector('#p-'+k+' h2').focus({preventScroll:true});if(window.onPanel)onPanel(k)}
+function closeP(){if(panel.hidden)return;panel.hidden=true;delete document.body.dataset.open;document.querySelectorAll('[data-open]').forEach(function(b){b.setAttribute('aria-expanded',false)});if(window.onPanel)onPanel(null);if(last)last.focus({preventScroll:true})}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-open]');if(b)return openP(b.dataset.open,b);if(e.target.closest('.x'))closeP()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.querySelector('.lightbox,.order-sheet'))closeP()});
+
+var v=document.querySelector('.film'),pb=document.querySelector('.pause');function lab(){pb.textContent=v.paused?'Play film':'Pause film'}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.autoplay=false;v.pause()}v.onplay=v.onpause=lab;lab();pb.onclick=function(){v.paused?v.play():v.pause()};
+function bg(k){document.querySelectorAll('.bg').forEach(function(b){b.classList.toggle('on',b.id==='bg-'+k)})}
+var cur=null;function onPanel(k){cur=k;bg(k)}
+document.querySelectorAll('.menu button').forEach(function(b){b.onmouseenter=function(){bg(b.dataset.open)};b.onmouseleave=function(){bg(cur)}});
+</script>
+</body>
+</html>
