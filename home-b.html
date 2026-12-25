@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample B · Deuce Cellars — Walla Walla Reserve Syrah</title>
+<meta name="description" content="Deuce Cellars makes one wine: a Reserve Syrah from Moonlight Vineyard in the Walla Walla Valley, aged nearly three years in Missouri oak. A few hundred cases a year.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="icon" href="icon-192.png?v=2" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/simple.css">
+<style>
+html,body{height:100%}body{margin:0;display:flex;flex-direction:column;height:100dvh;overflow:hidden;background:#1a0a0d}
+.site-header{flex:none;position:relative}main{flex:1;min-height:0;position:relative;overflow:hidden;color:#fff}
+.mini{flex:none;display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:9px 28px;background:#1a0a0d;color:#d8c7bf;font:400 14px/1.5 var(--sans)}
+.mini a,.mini button{color:#fff;background:none;border:0;font:inherit;padding:0;margin-left:18px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+main h2,main h1{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;margin:0}
+.panel{position:absolute;z-index:5;background:#fff;color:var(--ink);padding:34px 38px;overflow:auto;font:400 18px/1.55 var(--sans);animation:in .45s cubic-bezier(.2,.8,.2,1)}
+.panel[hidden],.p[hidden]{display:none}.panel h2{font-size:clamp(28px,2.7vw,40px);line-height:1.12;margin:0 0 18px;padding-right:62px;outline:0;text-wrap:balance}
+.panel p{margin:0 0 14px}.panel .x{position:absolute;right:26px;top:32px;background:none;border:0;font:500 16px var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:var(--ink);padding:8px;z-index:1}
+.nums b{font:700 30px var(--serif);color:var(--wine);margin:0 3px 0 0}.nums b:not(:first-child){margin-left:14px}
+.go{display:flex;align-items:center;gap:20px;margin:20px 0}.go .price{font:700 32px var(--serif)}
+.pic{width:100%;height:min(30vh,260px);object-fit:cover;object-position:50% 25%;display:block;margin-bottom:18px}
+.medals{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:14px}.medals li{display:flex;gap:16px;align-items:center}.medals img{width:62px;height:62px;object-fit:contain}.medals span{color:var(--ink-2)}.medals b{display:block;font:700 19px var(--serif);color:var(--ink)}
+.phs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}.ph{position:relative;padding:0;border:0;cursor:zoom-in;height:min(18vh,150px)}.ph img{width:100%;height:100%;object-fit:cover;display:block}.ph span{position:absolute;left:8px;bottom:6px;color:#fff;font:500 14px var(--sans);text-shadow:0 1px 6px #000}
+.panel .list-form{display:grid;gap:10px}
+:focus-visible{outline:3px solid #e9d9ac;outline-offset:3px}.panel :focus-visible{outline-color:var(--wine)}
+@keyframes in{from{transform:translateX(40px);opacity:0}}
+@media(max-width:800px){.mini{padding:8px 18px;font-size:13px}.mini span:first-child{display:none}.mini span{display:flex;justify-content:space-between;width:100%}.mini a,.mini button{margin:0;padding:6px 0}
+.panel{padding:24px 22px;font-size:17px}.panel .x{right:14px;top:16px}@keyframes in{from{transform:translateY(40px);opacity:0}}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+main{background:#6d1a2b;display:grid;grid-template-columns:minmax(330px,31%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:12px}
+.info{padding:18px 0 72px clamp(24px,4vw,62px);display:flex;flex-direction:column;justify-content:center;font:400 18px/1.5 var(--sans);min-height:0;z-index:2}
+.info h1{font-size:19px;font-weight:400;line-height:1.35;color:#f3d9a6}.yr h2{font-size:clamp(70px,min(9.5vw,16vh),150px);line-height:.95;letter-spacing:-.04em;margin:.08em 0 .06em -.03em}.yr{animation:in .4s}.yr[hidden]{display:none}
+.info p{margin:0 0 12px}.reg{font:700 21px var(--serif)}.bits{color:#f0d3cf}.aw{display:flex;gap:10px}.aw img{height:60px;width:auto}.info .price{color:#fff}.info .go .btn{background:#fff;color:#3d0f19}.info .go .btn:hover{background:#f3d9a6}
+.shelf{display:flex;align-items:flex-end;justify-content:center;padding:0 clamp(12px,2.5vw,40px) 0 0;position:relative;min-width:0}
+.shelf::after{content:"";position:absolute;left:-100vw;right:0;bottom:0;height:54px;background:#3d0f19}
+.shelf button{flex:1 1 0;min-width:0;height:100%;background:none;border:0;padding:0 0 18px;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;color:#fff;position:relative;z-index:1;transition:flex-grow .45s cubic-bezier(.2,.8,.2,1)}
+.shelf img{height:52%;width:auto;max-width:none;transition:height .45s cubic-bezier(.2,.8,.2,1);transform-origin:bottom}.shelf button:hover img{height:57%}.shelf button[aria-pressed=true]{flex-grow:2.1}.shelf button[aria-pressed=true] img{height:86%}
+.shelf span{font:700 18px/1 var(--serif);padding-top:14px;opacity:.75}.shelf [aria-pressed=true] span{opacity:1;color:#f3d9a6}
+.panel{right:0;top:0;bottom:0;width:min(470px,42vw)}
+@media(max-width:800px){main{display:flex;flex-direction:column-reverse;gap:0}.info{padding:14px 20px 8px;flex:none;background:#3d0f19;font-size:16.5px;line-height:1.42;min-height:292px;justify-content:flex-start}.info h1{display:none}.yr h2{font-size:50px;float:left;margin:0 14px 4px 0}.reg{font-size:17px;padding-top:6px;min-height:46px}.yr p:nth-of-type(2){clear:both}.info p{margin-bottom:8px}.bits{font-size:15px}.go{margin:8px 0}.aw{float:right;margin-top:-64px}.aw img{height:52px}
+.shelf{flex:1;min-height:0;overflow-x:auto;justify-content:flex-start;scroll-snap-type:x mandatory;padding:0 36vw;scrollbar-width:none}.shelf::-webkit-scrollbar{display:none}.shelf::after{display:none}.shelf button{flex:0 0 27vw!important;scroll-snap-align:center;padding-bottom:10px}.shelf img{height:62%}.shelf span{padding-top:8px}.panel{width:auto;left:0;top:auto;max-height:80%}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="./" aria-label="Deuce Cellars home"><img src="images/logo.webp" alt="Deuce Cellars" width="800" height="246"></a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span></button>
+    <nav class="site-nav" aria-label="Main">
+      <a href="wines.html">Shop</a>
+      <a href="where-to-buy.html">Where to Buy</a>
+      <a href="story.html">Our Story</a>
+      <a href="world.html">Around the World</a>
+      <a href="visit.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<main><div class="info"><h1>Big, luscious Washington Syrah.<br>Pick a year off the shelf.</h1><div class="yr" id="y2011" hidden><h2>2011</h2><p class="reg">Columbia Valley</p><p>This muscular Syrah opens with coffee bean, cigar box, lavender and unsweetened chocolate. Raspberry and hints of green apple linger on a long, long finish.</p><p class="bits">287 cases made<br>Limit 1 per guest</p><div class="go"><span class="price">$75</span><a class="btn" href="mailto:hello@deucecellars.com?subject=Order%3A%202011%20Reserve%20Syrah" data-order="2011 Reserve Syrah" data-price="75" data-limit="1">Order the 2011</a></div></div><div class="yr" id="y2012" hidden><h2>2012</h2><p class="reg">Walla Walla Valley</p><p>This muscular Syrah opens with coffee bean, cigar box, lavender and unsweetened chocolate. Raspberry and hints of green apple linger on a long, long finish.</p><p class="bits">285 cases made<br>Limit 1 per guest</p><div class="go"><span class="price">$75</span><a class="btn" href="mailto:hello@deucecellars.com?subject=Order%3A%202012%20Reserve%20Syrah" data-order="2012 Reserve Syrah" data-price="75" data-limit="1">Order the 2012</a></div></div><div class="yr" id="y2014" hidden><h2>2014</h2><p class="reg">Walla Walla Valley</p><p>Not for the meek. Cigar box, lavender and huckleberry. Open-bin fermented, hand punched and unfiltered.</p><p class="bits">285 cases made<br>32 months in Missouri oak<br>Limit 1 per guest</p><div class="go"><span class="price">$65</span><a class="btn" href="mailto:hello@deucecellars.com?subject=Order%3A%202014%20Reserve%20Syrah" data-order="2014 Reserve Syrah" data-price="65" data-limit="1">Order the 2014</a></div></div><div class="yr" id="y2016" hidden><h2>2016</h2><p class="reg">Walla Walla Valley</p><p>Satin texture with boysenberry, fig, lavender and cigar box. Integrated oak tannins and solid acid for a long finish.</p><p class="bits">390 cases made<br>Almost three years in Missouri oak<br>Limit 1 per guest</p><div class="go"><span class="price">$60</span><a class="btn" href="mailto:hello@deucecellars.com?subject=Order%3A%202016%20Reserve%20Syrah" data-order="2016 Reserve Syrah" data-price="60" data-limit="1">Order the 2016</a></div></div><div class="yr" id="y2017" hidden><h2>2017</h2><p class="reg">Walla Walla Valley</p><p>Black cherry, plum and vanilla, with soft notes of sweet Missouri oak and lavender. A long finish with a hint of green apple.</p><p class="bits">187 cases made<br>32 months in Missouri oak<br>Limit 1 per guest</p><div class="aw"><img src="images/awards/sfc-2024-double-gold.webp" alt="Double Gold, San Francisco Chronicle Wine Competition 2024"><img src="images/awards/winemaker-challenge-2023-gold.webp" alt="Gold, Winemaker Challenge International Wine Competition 2023"></div><div class="go"><span class="price">$50</span><a class="btn" href="mailto:hello@deucecellars.com?subject=Order%3A%202017%20Reserve%20Syrah" data-order="2017 Reserve Syrah" data-price="50" data-limit="1">Order the 2017</a></div></div><div class="yr" id="y2018" hidden><h2>2018</h2><p class="reg">Walla Walla Valley</p><p>One of the best Walla Walla vintages in twenty years. Huckleberry, black raspberry and unsweetened chocolate, with a finish that keeps going.</p><p class="bits">165 cases made<br>34 months in Missouri oak<br>Limit 1 per guest</p><div class="aw"><img src="images/awards/savornw-2025-97.webp" alt="97 pts · Best of Class, SavorNW Wine Awards 2025"><img src="images/awards/sfc-2025-gold.webp" alt="Gold, San Francisco Chronicle Wine Competition 2025"></div><div class="go"><span class="price">$50</span><a class="btn" href="mailto:hello@deucecellars.com?subject=Order%3A%202018%20Reserve%20Syrah" data-order="2018 Reserve Syrah" data-price="50" data-limit="1">Order the 2018</a></div></div><div class="yr" id="y2019" hidden><h2>2019</h2><p class="reg">Walla Walla Valley</p><p>A satin-like texture ushers in notes of Bing cherry, star anise, lavender and huckleberries. Beautifully integrated Missouri oak tannins after 34 months in barrel. Solid acid with a long, long finish and hints of green apple.</p><p class="bits">190 cases made<br>34 months in Missouri oak</p><div class="go"><span class="price">$45</span><a class="btn" href="mailto:hello@deucecellars.com?subject=Order%3A%202019%20Reserve%20Syrah" data-order="2019 Reserve Syrah" data-price="45">Order the 2019</a></div></div><div class="yr" id="y2020" hidden><h2>2020</h2><p class="reg">Walla Walla Valley</p><p>A tiny harvest — only 96 cases. Boysenberry, white chocolate, cigar box and a hint of cinnamon. Beautiful fruit, an elegant wine.</p><p class="bits">96 cases made<br>30 months in Missouri oak</p><div class="go"><span class="price">$45</span><a class="btn" href="mailto:hello@deucecellars.com?subject=Order%3A%202020%20Reserve%20Syrah" data-order="2020 Reserve Syrah" data-price="45">Order the 2020</a></div></div></div><div class="shelf" role="group" aria-label="Vintages"><button type="button" data-y="2011" aria-pressed="false" aria-label="2011 Reserve Syrah"><img src="images/bottles/bottle-2011-lg.webp" alt=""><span>2011</span></button><button type="button" data-y="2012" aria-pressed="false" aria-label="2012 Reserve Syrah"><img src="images/bottles/bottle-2012-lg.webp" alt=""><span>2012</span></button><button type="button" data-y="2014" aria-pressed="false" aria-label="2014 Reserve Syrah"><img src="images/bottles/bottle-2014-lg.webp" alt=""><span>2014</span></button><button type="button" data-y="2016" aria-pressed="false" aria-label="2016 Reserve Syrah"><img src="images/bottles/bottle-2016-lg.webp" alt=""><span>2016</span></button><button type="button" data-y="2017" aria-pressed="false" aria-label="2017 Reserve Syrah"><img src="images/bottles/bottle-2017-lg.webp" alt=""><span>2017</span></button><button type="button" data-y="2018" aria-pressed="false" aria-label="2018 Reserve Syrah"><img src="images/bottles/bottle-2018-lg.webp" alt=""><span>2018</span></button><button type="button" data-y="2019" aria-pressed="false" aria-label="2019 Reserve Syrah"><img src="images/bottles/bottle-2019-lg.webp" alt=""><span>2019</span></button><button type="button" data-y="2020" aria-pressed="false" aria-label="2020 Reserve Syrah"><img src="images/bottles/bottle-2020-lg.webp" alt=""><span>2020</span></button></div><aside class="panel" id="panel" aria-live="polite" hidden><button type="button" class="x" aria-label="Close">Close</button><div class="p" id="p-list" hidden><h2 tabindex="-1">The Deuce list</h2><p>New releases, Deuce Days and library offers, a few times a year.</p><form class="list-form" data-list-form><label class="sr-only" for="list-name">Your name</label><input id="list-name" name="name" type="text" autocomplete="name" placeholder="Your name"><label class="sr-only" for="list-email">Email address</label><input id="list-email" name="email" type="email" autocomplete="email" placeholder="Email address" required><input class="list-trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" type="submit">Join the list</button><p class="list-status" role="status" aria-live="polite"></p></form></div></aside></main>
+<footer class="mini"><span>© 2026 Deuce Cellars · Bottled at Five Star Cellars, Walla Walla · 21 and older</span><span><button type="button" data-open="list">Join the Deuce list</button> <a href="tel:+15032018868">(503) 201-8868</a> <a href="https://www.instagram.com/deucecellarssyrah/">Instagram</a></span></footer>
+<script src="js/wines.js"></script>
+<script src="js/site.js"></script>
+<script>
+var panel=document.getElementById('panel'),last;
+function openP(k,btn){last=btn||last;panel.hidden=true;panel.offsetWidth;panel.querySelectorAll('.p').forEach(function(p){p.hidden=p.id!=='p-'+k});panel.hidden=false;panel.scrollTop=0;document.body.dataset.open=k;
+document.querySelectorAll('[data-open]').forEach(function(b){b.setAttribute('aria-expanded',b.dataset.open===k)});panel.querySelector('#p-'+k+' h2').focus({preventScroll:true});if(window.onPanel)onPanel(k)}
+function closeP(){if(panel.hidden)return;panel.hidden=true;delete document.body.dataset.open;document.querySelectorAll('[data-open]').forEach(function(b){b.setAttribute('aria-expanded',false)});if(window.onPanel)onPanel(null);if(last)last.focus({preventScroll:true})}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-open]');if(b)return openP(b.dataset.open,b);if(e.target.closest('.x'))closeP()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.querySelector('.lightbox,.order-sheet'))closeP()});
+
+var bs=[].slice.call(document.querySelectorAll('[data-y]')),sh=document.querySelector('.shelf'),phone=matchMedia('(max-width:800px)'),busy=0;
+function pick(b,scroll){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.querySelectorAll('.yr').forEach(function(y){y.hidden=y.id!=='y'+b.dataset.y});
+if(phone.matches&&scroll!==false){busy=Date.now()+600;sh.scrollTo({left:b.offsetLeft-(sh.clientWidth-b.offsetWidth)/2,behavior:scroll||'smooth'})}}
+bs.forEach(function(b){b.onclick=function(){pick(b)}});
+sh.addEventListener('scroll',function(){if(!phone.matches||Date.now()<busy)return;var m=sh.scrollLeft+sh.clientWidth/2,n=bs.reduce(function(a,b){return Math.abs(b.offsetLeft+b.offsetWidth/2-m)<Math.abs(a.offsetLeft+a.offsetWidth/2-m)?b:a});if(n.getAttribute('aria-pressed')!=='true')pick(n,false)});
+sh.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0,n=bs[bs.indexOf(document.activeElement)+d];if(d&&n){e.preventDefault();n.focus();pick(n)}});
+pick(bs[bs.length-1],'instant');addEventListener('load',function(){pick(bs[bs.length-1],'instant')});
+</script>
+</body>
+</html>

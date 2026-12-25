@@ -1019,3 +1019,7 @@ body::after {
   .order-sheet { padding: 0; }
   .order-card { max-width: none; min-height: 100%; margin: 0; padding: 26px 20px calc(30px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* Google map sits over the backup map */
+.loc-map-google { position: absolute; inset: 0; z-index: 1000; }
+.gm-pop { font: 400 16px/1.45 var(--sans); color: var(--ink); }
