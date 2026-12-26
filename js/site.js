@@ -90,10 +90,10 @@
       '<h3 class="wine-name">' + esc(wineName(w)) + '</h3>' +
       '<p class="wine-meta">' + esc(meta) + '</p>' +
       (w.awards || []).map(function (a) {
-        var text = esc(a.name + ' · ' + a.source);
+        var text = esc(a.name + ' · ' + a.source.replace(/( International)? Wine (Competition|Awards)/, ''));
         return '<p class="wine-award">' + (a.link ? '<a href="' + esc(a.link) + '" target="_blank" rel="noopener">' + text + '</a>' : text) + '</p>';
       }).join('') +
-      (full && w.note ? '<p class="wine-note">' + esc(w.note) + '</p>' : '') +
+      (full && w.short ? '<p class="wine-note">' + esc(w.short) + '</p>' : '') +
       (w.limit ? '<p class="wine-limit">' + esc(w.limit) + '</p>' : '') +
       '<div class="wine-buy">' + priceTag(w) + buyButton(w) + '</div>' +
       '</div></article>';
@@ -123,8 +123,6 @@
       '<div class="vt-tile vt-tile--' + v.years.length + '"><div class="vt-lineup">' + bottles + '</div>' +
       '<span class="vt-count">' + v.years.length + ' bottles</span></div>' +
       '<div class="wine-card__body"><h3 class="wine-name">' + esc(v.name) + '</h3>' +
-      '<p class="wine-meta">' + esc(v.years.join(' · ')) + '</p>' +
-      '<p class="wine-note">' + esc(v.note) + '</p>' +
       (v.limit ? '<p class="wine-limit">' + esc(v.limit) + '</p>' : '') +
       '<div class="wine-buy">' + priceTag(v) + buyButton(v, true) + '</div>' +
       '</div></article>';
@@ -158,7 +156,7 @@
     document.querySelectorAll('[data-purchase-note]').forEach(function (el) {
       el.textContent = D.purchaseMode === 'square'
         ? 'The current release can be purchased through our secure Square checkout. To reserve library vintages and verticals, tap Reserve and we will reply by email to confirm availability. You must be 21 or older to purchase.'
-        : 'To buy, tap Order or call ' + D.phone + '. We confirm availability by email or phone and take payment, then ship to you or set up a pickup. We ship to any state where it is legal to ship wine, and an adult 21 or older must sign for the delivery.';
+        : 'To buy, tap Order or call ' + D.phone + '. We ship where it’s legal, or you can pick up. An adult 21 or older must sign for delivery.';
     });
     document.querySelectorAll('[data-email]').forEach(function (el) {
       el.textContent = D.email;
@@ -657,7 +655,7 @@
         : (price ? '<p class="order-lede">' + money(price) + ' a ' + unit + '</p>' : '') +
           '<div class="order-qty">' +
             (one
-              ? '<p class="order-one">1 ' + unit + ' <span>(limit 1 per guest)</span></p><input type="hidden" name="quantity" value="1">'
+              ? '<p class="order-one">1 ' + unit + ' <span>(limit one per guest)</span></p><input type="hidden" name="quantity" value="1">'
               : '<label class="order-field order-field--qty"><span>' + (unit === 'set' ? 'Sets' : 'Bottles') + '</span>' +
                 '<select name="quantity">' + options(12) + '</select></label>') +
             (price ? '<p class="order-total" aria-live="polite"></p>' : '') +

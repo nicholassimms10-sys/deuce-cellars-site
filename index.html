@@ -18,17 +18,36 @@
 <!-- seo:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Goudy+Bookletter+1911&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.ico?v=2" sizes="any">
 <link rel="icon" href="icon-192.png?v=2" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/simple.css">
+<style>
+html,body{height:100%}body{margin:0;display:flex;flex-direction:column;height:100dvh;overflow:hidden;background:#1a0a0d}
+.announce,.site-header{flex:none}.site-header{position:relative}main{flex:1;min-height:0;position:relative;overflow:hidden;color:#fff}
+.mini{flex:none;display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:9px 28px;background:#1a0a0d;color:#d8c7bf;font:400 14px/1.5 var(--sans)}
+.mini a{color:#fff;margin-left:18px;text-decoration:underline;text-underline-offset:3px}
+main h2,main h1{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;margin:0}
+:focus-visible{outline:3px solid #e9d9ac;outline-offset:3px}
+@media(max-width:800px){.mini{padding:8px 18px;font-size:13px}.mini span:first-child{display:none}.mini span{display:flex;justify-content:space-between;width:100%}.mini a{margin:0;padding:6px 0}}
+@media(prefers-reduced-motion:reduce){.bg,.menu a{transform:none!important}}
+
+.film,.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bg{opacity:0;transform:scale(1.05);transition:opacity .6s,transform 1.6s}.bg.on{opacity:1;transform:none}
+#bg-wine{object-position:50% 40%}#bg-world,#bg-name{object-position:50% 40%}
+main::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,6,9,.78),rgba(20,6,9,.35) 55%,rgba(20,6,9,.1));pointer-events:none}
+.menu{position:absolute;z-index:3;inset:0 auto 0 0;padding:clamp(18px,4vh,48px) clamp(20px,5vw,76px);display:flex;flex-direction:column;justify-content:center;transition:opacity .3s}
+.menu h1{font-size:clamp(18px,1.7vw,24px);font-weight:400;margin-bottom:clamp(10px,2.4vh,26px);color:#f0dfc0;line-height:1.3}
+.menu a{display:block;color:#fff;text-decoration:none;font:400 clamp(34px,min(5.4vw,8.4vh),88px)/1.13 var(--serif);letter-spacing:-.02em;padding:.02em 0;transition:color .25s,transform .35s,opacity .25s}
+.menu:hover a,.menu:focus-within a{opacity:.55}.menu a:hover,.menu a:focus-visible{opacity:1!important;color:#f3d48f;transform:translateX(14px)}
+.pause{position:absolute;z-index:3;right:28px;bottom:22px;color:#fff;background:rgba(20,6,9,.55);border:0;font:500 15px var(--sans);padding:10px 16px;cursor:pointer}
+@media(max-width:800px){main::after{background:linear-gradient(rgba(20,6,9,.35),rgba(20,6,9,.72))}.menu{inset:0;justify-content:flex-end;padding-bottom:74px}.menu a{font-size:clamp(34px,min(13.4vw,6.4vh),60px)}.pause{right:auto;left:20px;bottom:16px}}
+main :is(h1,h2),.menu a{font-size-adjust:none}
+</style>
 </head>
 <body>
-
 <div class="announce"><a href="wines.html#library">Limited availability of older vintages, 2011 to 2019 · <span>See the library</span></a></div>
-
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="./" aria-label="Deuce Cellars home"><img src="images/logo.webp" alt="Deuce Cellars" width="800" height="246"></a>
@@ -42,211 +61,19 @@
     </nav>
   </div>
 </header>
-
-<main>
-
-  <section class="hero">
-    <video class="hero-video" autoplay muted loop playsinline preload="auto"
-      aria-label="Dawn harvest at Moonlight Vineyard, whole berries fermenting in open bins, Missouri oak barrels, bottling day and a glass of Deuce being poured"
-      data-scenes='[[0,"Harvest at dawn · Moonlight Vineyard"],[7.7,"Fermented whole-berry in open bins"],[14.1,"Nearly three years in Missouri oak"],[19.3,"Bottled by hand · a few hundred cases a year"],[22.4,"Walla Walla Valley · Reserve Syrah"],[26.6,"Harvest at dawn · Moonlight Vineyard"]]'>
-      <source src="video/deuce-hero-2026-1080p.mp4" type="video/mp4" media="(min-width: 901px), (orientation: landscape)">
-      <source src="video/deuce-hero-2026-phone.mp4" type="video/mp4">
-    </video>
-    <picture class="hero-cover" aria-hidden="true">
-      <source media="(max-width: 900px) and (orientation: portrait)" srcset="video/deuce-hero-cover-2026-phone.webp" width="720" height="1080">
-      <img src="video/deuce-hero-cover-2026.webp" alt="" width="1600" height="900" fetchpriority="high">
-    </picture>
-    <button type="button" class="video-toggle" aria-label="Pause video" aria-pressed="false"><span aria-hidden="true"></span></button>
-    <div class="hero-meta" aria-hidden="true"><span>Moonlight Vineyard</span><span>Walla Walla Valley · Since 2006</span></div>
-    <div class="hero-count" aria-hidden="true"><span class="hero-count-now">01</span><i><b></b></i><span class="hero-count-all">05</span></div>
-    <div class="wrap hero-content">
-      <p class="hero-scene" aria-hidden="true"><span>Walla Walla Valley · Reserve Syrah</span></p>
-      <h1 class="hero-title">Big, luscious <em>Washington Syrah.</em></h1>
-      <p class="sr-only">Grown at Moonlight Vineyard, fermented whole-berry in open bins, and aged nearly three years in Missouri oak. A few hundred cases a year.</p>
-      <div class="hero-links">
-        <a class="hero-link hero-link--main" href="wines.html">Shop the wines</a>
-        <a class="hero-link" href="story.html">Our story</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap release">
-      <div class="release-stage release-stage--bottle">
-        <span class="release-vintage" aria-hidden="true">2020</span>
-        <span class="glass glass--release"><img class="bottle" src="images/bottles/bottle-2020-lg.webp" width="462" height="1680" alt="A bottle of 2020 Deuce Cellars Reserve Syrah" data-zoom="images/bottles/label-2020.webp" data-caption="2020 Reserve Syrah · Walla Walla Valley"></span>
-        <span class="release-hint" aria-hidden="true">Tap to see the label</span>
-      </div>
-      <div>
-        <span class="eyebrow eyebrow--release">Current release</span>
-        <h2 class="release-name">2020 Reserve Syrah <small>Walla Walla Valley</small></h2>
-        <p class="lede" style="margin-top:22px" data-wine="2020" data-field="note"><!--pre-->A tiny harvest — only 96 cases. Boysenberry, white chocolate, cigar box and a hint of cinnamon. Beautiful fruit, an elegant wine.<!--/pre--></p>
-        <div class="facts">
-          <div><b>30</b><span>Months in Missouri oak</span></div>
-          <div><b>96</b><span>Cases made</span></div>
-          <div><b>14.9%</b><span>Alcohol</span></div>
-        </div>
-        <div class="buy-row">
-          <span class="price" data-wine="2020" data-field="price"><!--pre-->$45<!--/pre--></span>
-          <span data-wine="2020" data-field="buy"><!--pre--><a class="btn" href="mailto:hello@deucecellars.com?subject=Order%3A%202020%20Reserve%20Syrah&amp;body=Hi%20Deuce%20Cellars%2C%0A%0AI'd%20like%20to%20order%3A%0A2020%20Reserve%20Syrah%20%E2%80%94%20%2445%0AQuantity%3A%201%0A%0AShip%20to%20(city%2C%20state)%20or%20pickup%3A%0AName%3A%0APhone%3A%0A%0AThank%20you!" data-order="2020 Reserve Syrah" data-price="45">Order</a><!--/pre--></span>
-          <a class="link-arrow" href="wines.html">All vintages</a>
-        </div>
-        <p class="fine" data-purchase-note><!--pre-->To buy, tap Order or call (503) 201-8868. We confirm availability by email or phone and take payment, then ship to you or set up a pickup. We ship to any state where it is legal to ship wine, and an adult 21 or older must sign for the delivery.<!--/pre--></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--night section--tight section--glow" id="awards">
-    <div class="wrap">
-      <span class="eyebrow">Recognition</span>
-      <h2 class="h2" style="margin-bottom:36px">Judged blind, <em>against the best.</em></h2>
-      <div class="awards">
-        <div class="award"><a class="award-medal-link" href="https://savornw.com/reviews/deuce-cellars-2018-reserve-syrah-wine-review" target="_blank" rel="noopener" aria-label="SavorNW 2025 Wine Awards, 97 points and Best of Class. Read the review"><img class="award-medal award-plaque" src="images/awards/savornw-2025-97.webp" alt="SavorNW 2025 Wine Awards plaque: 2018 Deuce Cellars Syrah, Best of Class, 97 points" width="560" height="579" loading="lazy"></a><b>97 points</b><p>2018 Reserve Syrah · Best of Class<br>SavorNW Wine Awards 2025</p><a class="award-link" href="https://savornw.com/reviews/deuce-cellars-2018-reserve-syrah-wine-review" target="_blank" rel="noopener">Read the SavorNW review</a></div>
-        <div class="award"><a class="award-medal-link" href="https://www.winejudging.com/" target="_blank" rel="noopener" aria-label="San Francisco Chronicle Wine Competition 2025 Gold medal. Visit the competition"><img class="award-medal" src="images/awards/sfc-2025-gold.webp" alt="San Francisco Chronicle Wine Competition 2025 Gold medal" width="500" height="500" loading="lazy"></a><b>Gold</b><p>2018 Reserve Syrah<br>San Francisco Chronicle Wine Competition 2025</p><a class="award-link" href="https://www.winejudging.com/" target="_blank" rel="noopener">See the competition</a></div>
-        <div class="award"><a class="award-medal-link" href="https://www.winejudging.com/" target="_blank" rel="noopener" aria-label="San Francisco Chronicle Wine Competition 2024 Double Gold medal. Visit the competition"><img class="award-medal" src="images/awards/sfc-2024-double-gold.webp" alt="San Francisco Chronicle Wine Competition 2024 Double Gold medal" width="500" height="500" loading="lazy"></a><b>Double Gold</b><p>2017 Reserve Syrah<br>San Francisco Chronicle Wine Competition 2024</p><a class="award-link" href="https://www.winejudging.com/" target="_blank" rel="noopener">See the competition</a></div>
-        <div class="award"><a class="award-medal-link" href="https://www.winemakerchallenge.com/" target="_blank" rel="noopener" aria-label="Winemaker Challenge International Wine Competition 2023 Gold certificate. Visit the competition"><img class="award-medal award-plaque" src="images/awards/winemaker-challenge-2023-gold.webp" alt="Winemaker Challenge International Wine Competition 2023 Gold certificate for the Deuce Cellars 2017 Syrah Reserve" width="628" height="780" loading="lazy"></a><b>Gold</b><p>2017 Reserve Syrah<br>Winemaker Challenge International Wine Competition 2023</p><a class="award-link" href="https://www.winemakerchallenge.com/" target="_blank" rel="noopener">See the competition</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">The library · 2011 to 2019</span>
-          <h2 class="caps-heading">Limited Availability of Older Vintages</h2>
-          <p>We hold back bottles from every vintage. A few are ready to share, along with vertical sets.</p>
-        </div>
-        <a class="btn btn-ghost" href="wines.html#library">See all seven vintages</a>
-      </div>
-      <div class="wine-grid" data-wines data-years="2011,2014,2017,2018"><!--pre--><article class="wine-card" id="v2011"><div class="tile-holder"><button type="button" class="tile tile--bottle" data-zoom="images/bottles/label-2011.webp" data-caption="2011 Reserve Syrah · Columbia Valley" aria-label="See the 2011 Reserve Syrah label up close"><span class="tile-chip">2011</span><span class="tile-vintage" aria-hidden="true">2011</span><span class="glass"><img src="images/bottles/bottle-2011.webp" alt="2011 Reserve Syrah bottle" loading="lazy"></span></button></div><div class="wine-card__body"><h3 class="wine-name">2011 Reserve Syrah</h3><p class="wine-meta">Columbia Valley · 287 cases</p><p class="wine-limit">Limit 1 per guest</p><div class="wine-buy"><span class="price">$75</span><a class="btn" href="mailto:hello@deucecellars.com?subject=Order%3A%202011%20Reserve%20Syrah&amp;body=Hi%20Deuce%20Cellars%2C%0A%0AI'd%20like%20to%20order%3A%0A2011%20Reserve%20Syrah%20%E2%80%94%20%2475%0AQuantity%3A%201%0A%0AShip%20to%20(city%2C%20state)%20or%20pickup%3A%0AName%3A%0APhone%3A%0A%0AThank%20you!" data-order="2011 Reserve Syrah" data-price="75" data-limit="1">Order</a></div></div></article><article class="wine-card" id="v2014"><div class="tile-holder"><button type="button" class="tile tile--bottle" data-zoom="images/bottles/label-2014.webp" data-caption="2014 Reserve Syrah · Walla Walla Valley" aria-label="See the 2014 Reserve Syrah label up close"><span class="tile-chip">2014</span><span class="tile-vintage" aria-hidden="true">2014</span><span class="glass"><img src="images/bottles/bottle-2014.webp" alt="2014 Reserve Syrah bottle" loading="lazy"></span></button></div><div class="wine-card__body"><h3 class="wine-name">2014 Reserve Syrah</h3><p class="wine-meta">Walla Walla Valley · 285 cases</p><p class="wine-limit">Limit 1 per guest</p><div class="wine-buy"><span class="price">$65</span><a class="btn" href="mailto:hello@deucecellars.com?subject=Order%3A%202014%20Reserve%20Syrah&amp;body=Hi%20Deuce%20Cellars%2C%0A%0AI'd%20like%20to%20order%3A%0A2014%20Reserve%20Syrah%20%E2%80%94%20%2465%0AQuantity%3A%201%0A%0AShip%20to%20(city%2C%20state)%20or%20pickup%3A%0AName%3A%0APhone%3A%0A%0AThank%20you!" data-order="2014 Reserve Syrah" data-price="65" data-limit="1">Order</a></div></div></article><article class="wine-card" id="v2017"><div class="tile-holder"><button type="button" class="tile tile--bottle" data-zoom="images/bottles/label-2017.webp" data-caption="2017 Reserve Syrah · Walla Walla Valley" aria-label="See the 2017 Reserve Syrah label up close"><span class="tile-chip">2017</span><span class="tile-vintage" aria-hidden="true">2017</span><span class="glass"><img src="images/bottles/bottle-2017.webp" alt="2017 Reserve Syrah bottle" loading="lazy"></span></button><span class="tile-awards"><a class="tile-medal-link" href="https://www.winejudging.com/" target="_blank" rel="noopener" title="Double Gold · San Francisco Chronicle Wine Competition 2024"><img class="tile-medal" src="images/awards/sfc-2024-double-gold.webp" alt="Double Gold, San Francisco Chronicle Wine Competition 2024" width="500" height="500" loading="lazy"></a><a class="tile-medal-link" href="https://www.winemakerchallenge.com/" target="_blank" rel="noopener" title="Gold · Winemaker Challenge International Wine Competition 2023"><img class="tile-medal" src="images/awards/winemaker-challenge-2023-gold.webp" alt="Gold, Winemaker Challenge International Wine Competition 2023" width="500" height="500" loading="lazy"></a></span></div><div class="wine-card__body"><h3 class="wine-name">2017 Reserve Syrah</h3><p class="wine-meta">Walla Walla Valley · 187 cases</p><p class="wine-award"><a href="https://www.winejudging.com/" target="_blank" rel="noopener">Double Gold · San Francisco Chronicle Wine Competition 2024</a></p><p class="wine-award"><a href="https://www.winemakerchallenge.com/" target="_blank" rel="noopener">Gold · Winemaker Challenge International Wine Competition 2023</a></p><div class="wine-buy"><span class="price">$50</span><a class="btn" href="mailto:hello@deucecellars.com?subject=Order%3A%202017%20Reserve%20Syrah&amp;body=Hi%20Deuce%20Cellars%2C%0A%0AI'd%20like%20to%20order%3A%0A2017%20Reserve%20Syrah%20%E2%80%94%20%2450%0AQuantity%3A%201%0A%0AShip%20to%20(city%2C%20state)%20or%20pickup%3A%0AName%3A%0APhone%3A%0A%0AThank%20you!" data-order="2017 Reserve Syrah" data-price="50">Order</a></div></div></article><article class="wine-card" id="v2018"><div class="tile-holder"><button type="button" class="tile tile--bottle" data-zoom="images/bottles/label-2018.webp" data-caption="2018 Reserve Syrah · Walla Walla Valley" aria-label="See the 2018 Reserve Syrah label up close"><span class="tile-chip">2018</span><span class="tile-vintage" aria-hidden="true">2018</span><span class="glass"><img src="images/bottles/bottle-2018.webp" alt="2018 Reserve Syrah bottle" loading="lazy"></span></button><span class="tile-awards"><a class="tile-medal-link" href="https://savornw.com/reviews/deuce-cellars-2018-reserve-syrah-wine-review" target="_blank" rel="noopener" title="97 pts · Best of Class · SavorNW Wine Awards 2025"><img class="tile-medal" src="images/awards/savornw-2025-97.webp" alt="97 pts · Best of Class, SavorNW Wine Awards 2025" width="500" height="500" loading="lazy"></a><a class="tile-medal-link" href="https://www.winejudging.com/" target="_blank" rel="noopener" title="Gold · San Francisco Chronicle Wine Competition 2025"><img class="tile-medal" src="images/awards/sfc-2025-gold.webp" alt="Gold, San Francisco Chronicle Wine Competition 2025" width="500" height="500" loading="lazy"></a></span></div><div class="wine-card__body"><h3 class="wine-name">2018 Reserve Syrah</h3><p class="wine-meta">Walla Walla Valley · 165 cases</p><p class="wine-award"><a href="https://savornw.com/reviews/deuce-cellars-2018-reserve-syrah-wine-review" target="_blank" rel="noopener">97 pts · Best of Class · SavorNW Wine Awards 2025</a></p><p class="wine-award"><a href="https://www.winejudging.com/" target="_blank" rel="noopener">Gold · San Francisco Chronicle Wine Competition 2025</a></p><div class="wine-buy"><span class="price">$50</span><a class="btn" href="mailto:hello@deucecellars.com?subject=Order%3A%202018%20Reserve%20Syrah&amp;body=Hi%20Deuce%20Cellars%2C%0A%0AI'd%20like%20to%20order%3A%0A2018%20Reserve%20Syrah%20%E2%80%94%20%2450%0AQuantity%3A%201%0A%0AShip%20to%20(city%2C%20state)%20or%20pickup%3A%0AName%3A%0APhone%3A%0A%0AThank%20you!" data-order="2018 Reserve Syrah" data-price="50">Order</a></div></div></article><!--/pre--></div>
-    </div>
-  </section>
-
-  <section class="section section--night" id="oak">
-    <div class="wrap split">
-      <figure class="split-media split-media--wide" style="margin:0">
-        <img src="images/oak-cooperage.webp" alt="A barrel head branded The Oak Cooperage, Medium Plus toast" loading="lazy">
-        <figcaption>The Oak Cooperage · Higbee, Missouri</figcaption>
-      </figure>
-      <div>
-        <span class="eyebrow">The Deuce difference</span>
-        <h2 class="h2">Patience, <em>in Missouri oak.</em></h2>
-        <div class="stat-row">
-          <div class="stat"><b>30-36</b><span>Months in barrel<br>Deuce Cellars</span></div>
-          <div class="stat"><b>12</b><span>Months in barrel<br>Typical red wine</span></div>
-        </div>
-        <p class="lede">Every barrel comes from The Oak Cooperage in Higbee, Missouri. We’ve used Missouri oak barrels for every vintage since our first in 2008. Whole berries, open bins, punch-downs by hand, no filtering. Then we wait.</p>
-        <div class="actions"><a class="link-arrow" href="story.html#method">How Deuce is made</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap split split--rev">
-      <figure class="split-media split-media--tall" style="margin:0">
-        <img src="images/leon-laurie-today.webp" alt="Leon and Laurie behind a table of 2019 Deuce Cellars Reserve Syrah" width="1440" height="1800" loading="lazy">
-        <figcaption>Leon &amp; Laurie, pouring the 2019</figcaption>
-      </figure>
-      <div>
-        <span class="eyebrow">Our story</span>
-        <h2 class="h2">A family wine, <em>nearly twenty years in the making.</em></h2>
-        <p class="lede" style="margin-top:22px">Leon and Laurie planted Moonlight Vineyard in 2006, harvested their first Syrah in 2008 and bottled it in July 2010. Our recipe hasn’t changed.</p>
-        <div class="actions"><a class="link-arrow" href="story.html">Read our story</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--parchment">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2 class="h2">Deuce around <em>the world.</em></h2>
-          <p>Friends have carried Deuce from the Swiss Alps to Seoul. Wherever they go, a bottle seems to follow.</p>
-        </div>
-        <a class="link-arrow" href="world.html">See the journey</a>
-      </div>
-    </div>
-    <div class="drift" data-drift role="region" tabindex="0" aria-label="Photos of Deuce around the world. Left and right arrow keys move them.">
-      <div class="drift-row" data-speed="30">
-        <div class="drift-track">
-          <figure data-zoom="images/world/french-alps.webp" data-caption="French Alps"><img src="images/world/french-alps.webp" alt="Deuce Cellars bottle in the French Alps" width="750" height="618" loading="lazy"><figcaption>French Alps</figcaption></figure>
-          <figure data-zoom="images/world/lake-lucerne.webp" data-caption="Lake Lucerne, Switzerland"><img src="images/world/lake-lucerne.webp" alt="Deuce Cellars bottle above Lake Lucerne" width="640" height="586" loading="lazy"><figcaption>Lake Lucerne, Switzerland</figcaption></figure>
-          <figure data-zoom="images/world/kerid-crater.webp" data-caption="Kerið Crater, Iceland"><img src="images/world/kerid-crater.webp" alt="Deuce Cellars bottle at Kerið Crater" width="480" height="640" loading="lazy"><figcaption>Kerið Crater, Iceland</figcaption></figure>
-          <figure data-zoom="images/world/south-korea.webp" data-caption="South Korea"><img src="images/world/south-korea.webp" alt="Deuce Cellars bottle with a South Korean flag" width="900" height="1201" loading="lazy"><figcaption>South Korea</figcaption></figure>
-          <figure data-zoom="images/world/holland.webp" data-caption="Amsterdam"><img src="images/world/holland.webp" alt="Deuce Cellars bottle in Dam Square, Amsterdam" width="900" height="766" loading="lazy"><figcaption>Amsterdam</figcaption></figure>
-          <figure data-zoom="images/world/montreux.webp" data-caption="Montreux, Switzerland"><img src="images/world/montreux.webp" alt="Deuce Cellars bottle at the Freddie Mercury statue" width="510" height="640" loading="lazy"><figcaption>Montreux, Switzerland</figcaption></figure>
-          <figure data-zoom="images/world/times-square.webp" data-caption="Times Square, New York"><img src="images/world/times-square.webp" alt="Deuce Cellars bottle in Times Square" width="900" height="675" loading="lazy"><figcaption>Times Square, New York</figcaption></figure>
-          <figure data-zoom="images/world/vail.webp" data-caption="Vail, Colorado"><img src="images/world/vail.webp" alt="Deuce Cellars bottle in Vail" width="900" height="675" loading="lazy"><figcaption>Vail, Colorado</figcaption></figure>
-        </div>
-      </div>
-      <button type="button" class="drift-toggle" aria-label="Pause photos" aria-pressed="false"><span aria-hidden="true"></span></button>
-    </div>
-  </section>
-
-  <section class="section signup signup--cork" id="list">
-    <div class="wrap">
-      <figure class="cork"><img src="images/corks.webp" alt="Deuce Cellars corks fitted together in a wooden frame" width="840" height="840" loading="lazy"></figure>
-      <div>
-        <span class="eyebrow">The Deuce list</span>
-        <h2 class="h2">First word <em>on new releases.</em></h2>
-        <p class="lede">Release notes, Deuce Days and library offers, a few times a year.</p>
-        <form class="list-form" data-list-form>
-          <label class="sr-only" for="list-name">Your name</label>
-          <input id="list-name" name="name" type="text" autocomplete="name" placeholder="Your name">
-          <label class="sr-only" for="list-email">Email address</label>
-          <input id="list-email" name="email" type="email" autocomplete="email" placeholder="Email address" required>
-          <input class="list-trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn" type="submit">Join the list</button>
-          <p class="list-status" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <img class="footer-logo" src="images/logo.webp" alt="Deuce Cellars" loading="lazy">
-        <p>Big, luscious Washington Syrah from Moonlight Vineyard in the Walla Walla Valley. A few hundred cases a year.</p>
-      </div>
-      <div>
-        <h4>Explore</h4>
-        <ul>
-          <li><a href="wines.html">Shop the wines</a></li>
-          <li><a href="where-to-buy.html">Where to buy</a></li>
-          <li><a href="story.html">Our story</a></li>
-          <li><a href="world.html">Around the world</a></li>
-          <li><a href="visit.html">Contact</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="mailto:hello@deucecellars.com">hello@deucecellars.com</a></li>
-          <li><a href="tel:+15032018868">(503) 201-8868</a></li>
-          <li>Lake Oswego, Oregon</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Follow</h4>
-        <ul>
-          <li><a href="https://facebook.com/deucecellars/" target="_blank" rel="noopener">Facebook</a></li>
-          <li><a href="https://www.instagram.com/deucecellarssyrah/" target="_blank" rel="noopener">Instagram</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-legal">
-      <p>© <span data-year-now>2026</span> Deuce Cellars · Produced and bottled at Five Star Cellars, Walla Walla, WA · Distributed in Oregon by Foodie Wines, LLC</p>
-      <p>Please enjoy responsibly. You must be 21 or older to purchase wine.</p>
-    </div>
-  </div>
-</footer>
-
+<main><video class="film" autoplay muted loop playsinline poster="video/deuce-hero-cover-2026.webp"><source src="video/deuce-hero-2026-1080p.mp4" type="video/mp4" media="(min-width: 901px), (orientation: landscape)"><source src="video/deuce-hero-2026-phone.mp4" type="video/mp4"></video><img class="bg" id="bg-wine" src="images/studio-pour.webp" alt=""><img class="bg" id="bg-name" src="images/leon-laurie.webp" alt=""><img class="bg" id="bg-oak" src="images/barrel-2011.webp" alt=""><img class="bg" id="bg-awards" src="images/tasting.webp" alt=""><img class="bg" id="bg-world" src="images/world/french-alps.webp" alt=""><img class="bg" id="bg-find" src="images/fireplace.webp" alt="">
+<div class="menu"><h1>Big, luscious Washington Syrah.<br>Where do you want to start?</h1><a href="wines.html" data-bg="wine">The wine</a><a href="story.html#name" data-bg="name">The name</a><a href="story.html#method" data-bg="oak">The barrel</a><a href="wines.html#v2018" data-bg="awards">The medals</a><a href="world.html" data-bg="world">The travels</a><a href="where-to-buy.html" data-bg="find">Find a bottle</a></div><button type="button" class="pause">Pause film</button></main>
+<footer class="mini"><span>© 2026 Deuce Cellars · Bottled at Five Star Cellars, Walla Walla · 21 and older</span><span><a href="visit.html#list">Join the Deuce list</a> <a href="tel:+15032018868">(503) 201-8868</a> <a href="https://www.instagram.com/deucecellarssyrah/">Instagram</a></span></footer>
 <script src="js/wines.js"></script>
 <script src="js/site.js"></script>
+<script>
+var v=document.querySelector('.film'),pb=document.querySelector('.pause');function lab(){pb.textContent=v.paused?'Play film':'Pause film'}
+v.onplay=v.onpause=lab;lab();pb.onclick=function(){v.paused?v.play():v.pause()};
+// pointing at a word shows its photo behind the menu
+document.querySelectorAll('.menu a').forEach(function(a){var b=document.getElementById('bg-'+a.dataset.bg);
+a.onmouseenter=a.onfocus=function(){b.classList.add('on')};a.onmouseleave=a.onblur=function(){b.classList.remove('on')}});
+// older links to the sign-up form
+if(location.hash==='#list')location.replace('visit.html#list');
+</script>
 </body>
 </html>

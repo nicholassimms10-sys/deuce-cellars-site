@@ -29,9 +29,12 @@
   A wine with price: null shows "Ask for price" and can still be
   reserved by email.
 
+  note is the full tasting note (search engines read it). short is the line shown on the site;
+  leave it as '' to show nothing.
+
   Vertical sets have no price of their own. Each set adds up the
   bottle prices of the years listed, so it updates by itself.
-  A set with limit: 'Limit 1 per guest' can only be ordered one at a time.
+  A set with limit: 'Limit one per guest' can only be ordered one at a time.
 */
 window.DEUCE = {
   purchaseMode: 'reserve',
@@ -52,7 +55,8 @@ window.DEUCE = {
       cases: 96,
       oak: '30 months in Missouri oak',
       alcohol: '14.9%',
-      note: 'A tiny harvest — only 96 cases. Boysenberry, white chocolate, cigar box and a hint of cinnamon. Beautiful fruit, an elegant wine.'
+      note: 'A tiny harvest — only 96 cases. Boysenberry, white chocolate, cigar box and a hint of cinnamon. Beautiful fruit, an elegant wine.',
+      short: 'Boysenberry, white chocolate, cigar box and a hint of cinnamon.'
     },
 
 
@@ -61,49 +65,53 @@ window.DEUCE = {
       year: 2011,
       status: 'library',
       price: 75,
-      limit: 'Limit 1 per guest',
+      limit: 'Limit one per guest',
       image: 'images/bottles/bottle-2011.webp',
       region: 'Columbia Valley',
       cases: 287,
-      note: 'This muscular Syrah opens with coffee bean, cigar box, lavender and unsweetened chocolate. Raspberry and hints of green apple linger on a long, long finish.'
+      note: 'This muscular Syrah opens with coffee bean, cigar box, lavender and unsweetened chocolate. Raspberry and hints of green apple linger on a long, long finish.',
+      short: 'Coffee bean, cigar box, lavender and unsweetened chocolate.'
     },
     {
       year: 2012,
       status: 'library',
       price: 75,
-      limit: 'Limit 1 per guest',
+      limit: 'Limit one per guest',
       image: 'images/bottles/bottle-2012.webp',
       region: 'Walla Walla Valley',
       cases: 285,
-      note: 'This muscular Syrah opens with coffee bean, cigar box, lavender and unsweetened chocolate. Raspberry and hints of green apple linger on a long, long finish.'
+      note: 'This muscular Syrah opens with coffee bean, cigar box, lavender and unsweetened chocolate. Raspberry and hints of green apple linger on a long, long finish.',
+      short: 'Coffee bean, cigar box, lavender and unsweetened chocolate.'
     },
     {
       year: 2014,
       status: 'library',
       price: 65,
-      limit: 'Limit 1 per guest',
+      limit: 'Limit one per guest',
       image: 'images/bottles/bottle-2014.webp',
       region: 'Walla Walla Valley',
       cases: 285,
       oak: '32 months in Missouri oak',
-      note: 'Not for the meek. Cigar box, lavender and huckleberry. Open-bin fermented, hand punched and unfiltered.'
+      note: 'Not for the meek. Cigar box, lavender and huckleberry. Open-bin fermented, hand punched and unfiltered.',
+      short: 'Not for the meek. Cigar box, lavender and huckleberry.'
     },
     {
       year: 2016,
       status: 'library',
       price: 60,
-      limit: 'Limit 1 per guest',
+      limit: 'Limit one per guest',
       image: 'images/bottles/bottle-2016.webp',
       region: 'Walla Walla Valley',
       cases: 390,
       oak: 'Almost three years in Missouri oak',
-      note: 'Satin texture with boysenberry, fig, lavender and cigar box. Integrated oak tannins and solid acid for a long finish.'
+      note: 'Satin texture with boysenberry, fig, lavender and cigar box. Integrated oak tannins and solid acid for a long finish.',
+      short: 'Boysenberry, fig, lavender and cigar box.'
     },
     {
       year: 2017,
       status: 'library',
       price: 50,
-      limit: 'Limit 1 per guest',
+      limit: 'Limit one per guest',
       image: 'images/bottles/bottle-2017.webp',
       region: 'Walla Walla Valley',
       cases: 187,
@@ -113,13 +121,14 @@ window.DEUCE = {
         { name: 'Double Gold', source: 'San Francisco Chronicle Wine Competition 2024', medal: 'images/awards/sfc-2024-double-gold.webp', link: 'https://www.winejudging.com/' },
         { name: 'Gold', source: 'Winemaker Challenge International Wine Competition 2023', medal: 'images/awards/winemaker-challenge-2023-gold.webp', link: 'https://www.winemakerchallenge.com/' }
       ],
-      note: 'Black cherry, plum and vanilla, with soft notes of sweet Missouri oak and lavender. A long finish with a hint of green apple.'
+      note: 'Black cherry, plum and vanilla, with soft notes of sweet Missouri oak and lavender. A long finish with a hint of green apple.',
+      short: 'Black cherry, plum, vanilla and lavender.'
     },
     {
       year: 2018,
       status: 'library',
       price: 50,
-      limit: 'Limit 1 per guest',
+      limit: 'Limit one per guest',
       image: 'images/bottles/bottle-2018.webp',
       region: 'Walla Walla Valley',
       cases: 165,
@@ -129,7 +138,8 @@ window.DEUCE = {
         { name: '97 pts · Best of Class', source: 'SavorNW Wine Awards 2025', medal: 'images/awards/savornw-2025-97.webp', link: 'https://savornw.com/reviews/deuce-cellars-2018-reserve-syrah-wine-review' },
         { name: 'Gold', source: 'San Francisco Chronicle Wine Competition 2025', medal: 'images/awards/sfc-2025-gold.webp', link: 'https://www.winejudging.com/' }
       ],
-      note: 'One of the best Walla Walla vintages in twenty years. Huckleberry, black raspberry and unsweetened chocolate, with a finish that keeps going.'
+      note: 'One of the best Walla Walla vintages in twenty years. Huckleberry, black raspberry and unsweetened chocolate, with a finish that keeps going.',
+      short: 'Huckleberry, black raspberry and unsweetened chocolate.'
     },
     {
       year: 2019,
@@ -141,7 +151,8 @@ window.DEUCE = {
       cases: 190,
       oak: '34 months in Missouri oak',
       alcohol: '14.8%',
-      note: 'A satin-like texture ushers in notes of Bing cherry, star anise, lavender and huckleberries. Beautifully integrated Missouri oak tannins after 34 months in barrel. Solid acid with a long, long finish and hints of green apple.'
+      note: 'A satin-like texture ushers in notes of Bing cherry, star anise, lavender and huckleberries. Beautifully integrated Missouri oak tannins after 34 months in barrel. Solid acid with a long, long finish and hints of green apple.',
+      short: 'Bing cherry, star anise, lavender and huckleberry.'
     },
 
     {
@@ -150,7 +161,8 @@ window.DEUCE = {
       price: null,
       image: 'images/bottles/bottle-2021.webp',
       region: 'Walla Walla Valley',
-      note: 'Bottled and resting in our cellar. Tasting notes to come.'
+      note: 'Bottled and resting in our cellar. Tasting notes to come.',
+      short: ''
     },
     {
       year: 2022,
@@ -161,7 +173,8 @@ window.DEUCE = {
       // 175 cases. The count is left off until release; put "cases: 175," back on its own line to show it.
       oak: 'Three years in Missouri oak',
       alcohol: '14.8%',
-      note: 'Black cherry, licorice, cigar box and honeysuckle. Bold and expressive, yet remarkably elegant.'
+      note: 'Black cherry, licorice, cigar box and honeysuckle. Bold and expressive, yet remarkably elegant.',
+      short: 'Black cherry, licorice, cigar box and honeysuckle.'
     },
     {
       year: 2023,
@@ -169,7 +182,8 @@ window.DEUCE = {
       price: null,
       image: 'images/bottles/bottle-2023.webp',
       region: 'Walla Walla Valley',
-      note: 'Bottled and resting in our cellar. Tasting notes to come.'
+      note: 'Bottled and resting in our cellar. Tasting notes to come.',
+      short: ''
     }
   ],
 
@@ -177,19 +191,19 @@ window.DEUCE = {
   verticals: [
     {
       name: 'The Vertical Library',
-      limit: 'Limit 1 per guest',
+      limit: 'Limit one per guest',
       years: [2011, 2012, 2014, 2016, 2017, 2018, 2019],
       note: 'One bottle of every older vintage we have left. Only a handful of sets exist.'
     },
     {
       name: 'The Early Years',
-      limit: 'Limit 1 per guest',
+      limit: 'Limit one per guest',
       years: [2011, 2012, 2014],
       note: 'The three oldest vintages in our library, side by side.'
     },
     {
       name: 'The Award Trio',
-      limit: 'Limit 1 per guest',
+      limit: 'Limit one per guest',
       years: [2017, 2018, 2019],
       note: 'Double Gold, 97 points and the 2019.'
     }
