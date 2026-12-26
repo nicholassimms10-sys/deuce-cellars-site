@@ -657,7 +657,7 @@
         : (price ? '<p class="order-lede">' + money(price) + ' a ' + unit + '</p>' : '') +
           '<div class="order-qty">' +
             (one
-              ? '<p class="order-one">1 ' + unit + ' <span>(limit 1 per guest)</span></p><input type="hidden" name="quantity" value="1">'
+              ? '<p class="order-one">1 ' + unit + ' <span>(limit one per guest)</span></p><input type="hidden" name="quantity" value="1">'
               : '<label class="order-field order-field--qty"><span>' + (unit === 'set' ? 'Sets' : 'Bottles') + '</span>' +
                 '<select name="quantity">' + options(12) + '</select></label>') +
             (price ? '<p class="order-total" aria-live="polite"></p>' : '') +

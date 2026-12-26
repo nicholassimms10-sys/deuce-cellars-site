@@ -10,6 +10,9 @@
   cat is 'store' (buy a bottle to take home) or 'restaurant'
   (restaurants, bars, clubs and hotels).
 */
+// Google Maps key. Lock it to deucecellars.com in Google Cloud before pasting it here. Empty = the OpenStreetMap map.
+window.DEUCE_MAPS_KEY = '';
+
 window.DEUCE_LOCATIONS = [
     {"name": "Avanti Restaurant & Bar", "type": "Restaurant", "cat": "restaurant", "street": "2000 8th Ave, Ste F", "city": "West Linn", "state": "OR", "zip": "97068", "phone": "503-826-5631", "lat": 45.34682, "lng": -122.65366, "region": "Portland suburbs & SW Washington"},
     {"name": "Bairds on B Lake Oswego", "type": "Restaurant", "cat": "restaurant", "street": "485 2nd St", "city": "Lake Oswego", "state": "OR", "zip": "97034", "phone": "503-303-4771", "lat": 45.42059, "lng": -122.66515, "region": "Portland suburbs & SW Washington"},

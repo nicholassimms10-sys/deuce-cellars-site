@@ -1,5 +1,6 @@
 /* Deuce Cellars — Where to Buy: search, filters, "near me", and a zoomable map.
-   The map uses Leaflet (vendor/leaflet). Street map tiles come from OpenStreetMap; if they can't load,
+   With a Google Maps key in js/locations.js (DEUCE_MAPS_KEY) the map is Google's. Without one, or if Google
+   can't load, it uses Leaflet (vendor/leaflet). Street map tiles come from OpenStreetMap; if they can't load,
    a plain outline of Oregon and Washington (js/map-shapes.js) stands in, so the map always works. */
 (function () {
   var LOCS = (window.DEUCE_LOCATIONS || []).map(function (l, i) { l.i = i; return l; });
@@ -258,8 +259,8 @@
   function select(i, fromMap) {
     var prev = state.selected;
     state.selected = i;
-    if (prev != null && prev !== i && markers[prev]) markers[prev].setIcon(pin(LOCS[prev], false)).setZIndexOffset(0);
-    markers[i].setIcon(pin(LOCS[i], true)).setZIndexOffset(1000);
+    if (prev != null && prev !== i && markers[prev]) mark(prev, false);
+    mark(i, true);
     list.querySelectorAll('.loc').forEach(function (c) { c.classList.toggle('is-on', +c.getAttribute('data-i') === i); });
     if (fromMap) {
       var c = document.getElementById('loc-' + i);
@@ -271,13 +272,19 @@
     } else {
       // On phones the map sits above the list, so bring it into view first
       if (window.matchMedia('(max-width: 900px)').matches) mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      // Zoom in to street level on the spot, then open its details
-      var ll = markers[i].getLatLng(), z = Math.max(map.getZoom(), 15);
-      if (map.getZoom() === z && map.getBounds().pad(-0.2).contains(ll)) markers[i].openPopup();
-      else { map.once('moveend', function () { markers[i].openPopup(); }); map.setView(ll, z); }
+      openSpot(i);
       pressView(null);
     }
   }
+
+  function showPortland() { map.fitBounds(PORTLAND, { padding: [12, 12] }); }
+  // Zoom in to street level on the spot, then open its details
+  function openSpot(i) {
+    var ll = markers[i].getLatLng(), z = Math.max(map.getZoom(), 15);
+    if (map.getZoom() === z && map.getBounds().pad(-0.2).contains(ll)) markers[i].openPopup();
+    else { map.once('moveend', function () { markers[i].openPopup(); }); map.setView(ll, z); }
+  }
+  function mark(i, on) { markers[i].setIcon(pin(LOCS[i], on)).setZIndexOffset(on ? 1000 : 0); }
 
   // View buttons
   function pressView(v) {
@@ -286,7 +293,7 @@
   document.querySelectorAll('[data-view]').forEach(function (b) {
     b.addEventListener('click', function () {
       var v = b.getAttribute('data-view');
-      if (v === 'portland') { map.fitBounds(PORTLAND, { padding: [12, 12] }); pressView('portland'); }
+      if (v === 'portland') { showPortland(); pressView('portland'); }
       else fitShown(lastShown);
     });
   });
@@ -297,4 +304,80 @@
 
   document.querySelectorAll('[data-loc-count]').forEach(function (n) { n.textContent = LOCS.length; });
   render();
+
+  // ---- Google map ----------------------------------------------------------
+  // Swaps in Google's map with the same pins, search and buttons. Until it's ready, the map above is showing.
+  function useGoogle() {
+    var G = google.maps, box = document.createElement('div');
+    box.className = 'loc-map-google';
+    mapEl.appendChild(box);
+    var gm = new G.Map(box, {
+      center: { lat: 45.3, lng: -122.8 }, zoom: 8, minZoom: 5, gestureHandling: 'cooperative',
+      mapTypeControl: false, streetViewControl: true, fullscreenControl: true, clickableIcons: false
+    });
+    var info = new G.InfoWindow({ maxWidth: 270 }), pins = {}, me = null;
+    function icon(l, size) {
+      var h = Math.round(size * 36 / 28);
+      return {
+        url: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 36" width="' + size + '" height="' + h + '">' +
+          '<path d="M14 34.6S3.4 22.6 3.4 14a10.6 10.6 0 0 1 21.2 0c0 8.6-10.6 20.6-10.6 20.6z" stroke="#fffdf8" stroke-width="1.8" fill="' +
+          (l.cat === 'store' ? '#b08a2e' : '#7a1f2b') + '"/>' + GLYPH[l.cat] + '</svg>'),
+        scaledSize: new G.Size(size, h), anchor: new G.Point(size / 2, h - 1)
+      };
+    }
+    LOCS.forEach(function (l) {
+      pins[l.i] = new G.Marker({ position: { lat: l.lat, lng: l.lng }, icon: icon(l, 28), title: l.name + ' · ' + l.city });
+      pins[l.i].addListener('click', function () { select(l.i, true); details(l.i); });
+    });
+    function details(i) { info.setContent('<div class="gm-pop">' + popup(LOCS[i]) + '</div>'); info.open({ map: gm, anchor: pins[i] }); }
+    function fit(pts, pad, max) {
+      var b = new G.LatLngBounds();
+      pts.forEach(function (p) { b.extend({ lat: p[0], lng: p[1] }); });
+      G.event.addListenerOnce(gm, 'idle', function () { if (gm.getZoom() > max) gm.setZoom(max); });
+      gm.fitBounds(b, pad);
+    }
+    mark = function (i, on) { pins[i].setIcon(icon(LOCS[i], on ? 38 : 28)); pins[i].setZIndex(on ? 1000 : null); };
+    highlight = function (i) {
+      if (hovered != null && hovered !== state.selected) pins[hovered].setIcon(icon(LOCS[hovered], 28));
+      hovered = i;
+      if (i != null && i !== state.selected) pins[i].setIcon(icon(LOCS[i], 34));
+    };
+    drawDots = function (shown) {
+      info.close();
+      LOCS.forEach(function (l) { pins[l.i].setMap(shown.indexOf(l) > -1 ? gm : null); });
+      if (!state.origin) { if (me) { me.setMap(null); me = null; } fitShown(shown); }
+    };
+    fitShown = function (shown) {
+      if (!shown.length) return;
+      fit(shown.map(function (l) { return [l.lat, l.lng]; }), 36, 14);
+      pressView(state.q || state.cat !== 'all' ? null : 'all');
+    };
+    fitTo = function (pt) {
+      if (me) me.setMap(null);
+      me = new G.Marker({ map: gm, position: { lat: pt[0], lng: pt[1] }, clickable: false,
+        icon: { path: G.SymbolPath.CIRCLE, scale: 8, fillColor: '#2f6f8f', fillOpacity: 1, strokeColor: '#fff', strokeWeight: 3 } });
+      fit(lastShown.slice(0, 5).map(function (l) { return [l.lat, l.lng]; }).concat([pt]), 44, 14);
+      pressView(null);
+    };
+    showPortland = function () { fit([[45.25, -123.12], [45.68, -122.40]], 12, 14); };
+    openSpot = function (i) { gm.setZoom(Math.max(gm.getZoom(), 15)); gm.panTo(pins[i].getPosition()); details(i); };
+    drawDots(lastShown);
+    if (state.origin) fitTo(state.origin);
+    if (state.selected != null) mark(state.selected, true);
+  }
+  if (window.DEUCE_MAPS_KEY) {
+    var leaflet = [mark, highlight, drawDots, fitShown, fitTo, showPortland, openSpot];
+    window.deuceGoogleReady = useGoogle;
+    // Google calls this if the key is refused: go back to the first map
+    window.gm_authFailure = function () {
+      var box = mapEl.querySelector('.loc-map-google');
+      if (box) box.remove();
+      mark = leaflet[0]; highlight = leaflet[1]; drawDots = leaflet[2]; fitShown = leaflet[3]; fitTo = leaflet[4]; showPortland = leaflet[5]; openSpot = leaflet[6];
+      render();
+    };
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://maps.googleapis.com/maps/api/js?v=weekly&loading=async&callback=deuceGoogleReady&key=' + encodeURIComponent(window.DEUCE_MAPS_KEY);
+    document.head.appendChild(tag);
+  }
 })();
