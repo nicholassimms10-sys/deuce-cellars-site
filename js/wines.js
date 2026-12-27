@@ -34,7 +34,7 @@
 
   Vertical sets have no price of their own. Each set adds up the
   bottle prices of the years listed, so it updates by itself.
-  A set with limit: 'Limit one per guest' can only be ordered one at a time.
+  A set with limit: 'Limit one' can only be ordered one at a time.
 */
 window.DEUCE = {
   purchaseMode: 'reserve',
@@ -56,7 +56,7 @@ window.DEUCE = {
       oak: '30 months in Missouri oak',
       alcohol: '14.9%',
       note: 'A tiny harvest — only 96 cases. Boysenberry, white chocolate, cigar box and a hint of cinnamon. Beautiful fruit, an elegant wine.',
-      short: 'Boysenberry, white chocolate, cigar box and a hint of cinnamon.'
+      short: 'Boysenberry, white chocolate, cinnamon'
     },
 
 
@@ -65,53 +65,53 @@ window.DEUCE = {
       year: 2011,
       status: 'library',
       price: 75,
-      limit: 'Limit one per guest',
+      limit: 'Limit one',
       image: 'images/bottles/bottle-2011.webp',
       region: 'Columbia Valley',
       cases: 287,
       note: 'This muscular Syrah opens with coffee bean, cigar box, lavender and unsweetened chocolate. Raspberry and hints of green apple linger on a long, long finish.',
-      short: 'Coffee bean, cigar box, lavender and unsweetened chocolate.'
+      short: 'Coffee, cigar box, lavender'
     },
     {
       year: 2012,
       status: 'library',
       price: 75,
-      limit: 'Limit one per guest',
+      limit: 'Limit one',
       image: 'images/bottles/bottle-2012.webp',
       region: 'Walla Walla Valley',
       cases: 285,
       note: 'This muscular Syrah opens with coffee bean, cigar box, lavender and unsweetened chocolate. Raspberry and hints of green apple linger on a long, long finish.',
-      short: 'Coffee bean, cigar box, lavender and unsweetened chocolate.'
+      short: 'Coffee, cigar box, lavender'
     },
     {
       year: 2014,
       status: 'library',
       price: 65,
-      limit: 'Limit one per guest',
+      limit: 'Limit one',
       image: 'images/bottles/bottle-2014.webp',
       region: 'Walla Walla Valley',
       cases: 285,
       oak: '32 months in Missouri oak',
       note: 'Not for the meek. Cigar box, lavender and huckleberry. Open-bin fermented, hand punched and unfiltered.',
-      short: 'Not for the meek. Cigar box, lavender and huckleberry.'
+      short: 'Cigar box, lavender, huckleberry'
     },
     {
       year: 2016,
       status: 'library',
       price: 60,
-      limit: 'Limit one per guest',
+      limit: 'Limit one',
       image: 'images/bottles/bottle-2016.webp',
       region: 'Walla Walla Valley',
       cases: 390,
       oak: 'Almost three years in Missouri oak',
       note: 'Satin texture with boysenberry, fig, lavender and cigar box. Integrated oak tannins and solid acid for a long finish.',
-      short: 'Boysenberry, fig, lavender and cigar box.'
+      short: 'Boysenberry, fig, lavender'
     },
     {
       year: 2017,
       status: 'library',
       price: 50,
-      limit: 'Limit one per guest',
+      limit: 'Limit one',
       image: 'images/bottles/bottle-2017.webp',
       region: 'Walla Walla Valley',
       cases: 187,
@@ -122,13 +122,13 @@ window.DEUCE = {
         { name: 'Gold', source: 'Winemaker Challenge International Wine Competition 2023', medal: 'images/awards/winemaker-challenge-2023-gold.webp', link: 'https://www.winemakerchallenge.com/' }
       ],
       note: 'Black cherry, plum and vanilla, with soft notes of sweet Missouri oak and lavender. A long finish with a hint of green apple.',
-      short: 'Black cherry, plum, vanilla and lavender.'
+      short: 'Black cherry, plum, vanilla'
     },
     {
       year: 2018,
       status: 'library',
       price: 50,
-      limit: 'Limit one per guest',
+      limit: 'Limit one',
       image: 'images/bottles/bottle-2018.webp',
       region: 'Walla Walla Valley',
       cases: 165,
@@ -139,7 +139,7 @@ window.DEUCE = {
         { name: 'Gold', source: 'San Francisco Chronicle Wine Competition 2025', medal: 'images/awards/sfc-2025-gold.webp', link: 'https://www.winejudging.com/' }
       ],
       note: 'One of the best Walla Walla vintages in twenty years. Huckleberry, black raspberry and unsweetened chocolate, with a finish that keeps going.',
-      short: 'Huckleberry, black raspberry and unsweetened chocolate.'
+      short: 'Huckleberry, black raspberry, chocolate'
     },
     {
       year: 2019,
@@ -152,7 +152,7 @@ window.DEUCE = {
       oak: '34 months in Missouri oak',
       alcohol: '14.8%',
       note: 'A satin-like texture ushers in notes of Bing cherry, star anise, lavender and huckleberries. Beautifully integrated Missouri oak tannins after 34 months in barrel. Solid acid with a long, long finish and hints of green apple.',
-      short: 'Bing cherry, star anise, lavender and huckleberry.'
+      short: 'Bing cherry, star anise, lavender'
     },
 
     {
@@ -174,7 +174,7 @@ window.DEUCE = {
       oak: 'Three years in Missouri oak',
       alcohol: '14.8%',
       note: 'Black cherry, licorice, cigar box and honeysuckle. Bold and expressive, yet remarkably elegant.',
-      short: 'Black cherry, licorice, cigar box and honeysuckle.'
+      short: 'Black cherry, licorice, honeysuckle'
     },
     {
       year: 2023,
@@ -191,19 +191,19 @@ window.DEUCE = {
   verticals: [
     {
       name: 'The Vertical Library',
-      limit: 'Limit one per guest',
+      limit: 'Limit one',
       years: [2011, 2012, 2014, 2016, 2017, 2018, 2019],
       note: 'One bottle of every older vintage we have left. Only a handful of sets exist.'
     },
     {
       name: 'The Early Years',
-      limit: 'Limit one per guest',
+      limit: 'Limit one',
       years: [2011, 2012, 2014],
       note: 'The three oldest vintages in our library, side by side.'
     },
     {
       name: 'The Award Trio',
-      limit: 'Limit one per guest',
+      limit: 'Limit one',
       years: [2017, 2018, 2019],
       note: 'Double Gold, 97 points and the 2019.'
     }

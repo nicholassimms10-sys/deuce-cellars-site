@@ -8,8 +8,9 @@
   }
   function money(n) { return n == null ? '' : '$' + n; }
   function priceTag(item) {
+    if (item.status === 'coming') return '';
     if (item.price) return '<span class="price">' + money(item.price) + '</span>';
-    return '<span class="price price--soon">' + (item.status === 'coming' ? 'Coming soon' : 'Ask for price') + '</span>';
+    return '<span class="price price--soon">' + 'Ask for price' + '</span>';
   }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
@@ -84,15 +85,9 @@
   }
 
   function card(w, full) {
-    var meta = [w.region, w.cases ? w.cases + ' cases' : ''].filter(Boolean).join(' · ');
     return '<article class="wine-card" id="v' + w.year + '">' + tile(w) +
       '<div class="wine-card__body">' +
-      '<h3 class="wine-name">' + esc(wineName(w)) + '</h3>' +
-      '<p class="wine-meta">' + esc(meta) + '</p>' +
-      (w.awards || []).map(function (a) {
-        var text = esc(a.name + ' · ' + a.source.replace(/( International)? Wine (Competition|Awards)/, ''));
-        return '<p class="wine-award">' + (a.link ? '<a href="' + esc(a.link) + '" target="_blank" rel="noopener">' + text + '</a>' : text) + '</p>';
-      }).join('') +
+      '<h3 class="wine-name">' + w.year + '</h3>' +
       (full && w.short ? '<p class="wine-note">' + esc(w.short) + '</p>' : '') +
       (w.limit ? '<p class="wine-limit">' + esc(w.limit) + '</p>' : '') +
       '<div class="wine-buy">' + priceTag(w) + buyButton(w) + '</div>' +
@@ -156,7 +151,7 @@
     document.querySelectorAll('[data-purchase-note]').forEach(function (el) {
       el.textContent = D.purchaseMode === 'square'
         ? 'The current release can be purchased through our secure Square checkout. To reserve library vintages and verticals, tap Reserve and we will reply by email to confirm availability. You must be 21 or older to purchase.'
-        : 'To buy, tap Order or call ' + D.phone + '. We ship where it’s legal, or you can pick up. An adult 21 or older must sign for delivery.';
+        : 'Questions? Call ' + D.phone;
     });
     document.querySelectorAll('[data-email]').forEach(function (el) {
       el.textContent = D.email;
@@ -694,7 +689,7 @@
         address.hidden = !on;
         form.elements.address.required = on;
         fine.textContent = on
-          ? 'Nothing is charged now. Shipping is extra: we’ll email or call with the shipping cost, confirm your order and take payment, then ship it.'
+          ? 'Nothing is charged now. We’ll email or call with the shipping cost and take payment then. We ship where it’s legal, and an adult 21 or older must sign.'
           : 'Nothing is charged now. We’ll email or call to confirm, take payment and set up your pickup.';
       }
       sum(); ship();

@@ -55,12 +55,15 @@
 
   // ---- List --------------------------------------------------------------
   function card(l, dist) {
-    return '<article class="loc' + (l.i === state.selected ? ' is-on' : '') + '" data-i="' + l.i + '" id="loc-' + l.i + '">' +
-      '<div class="loc-head"><h3>' + esc(l.name) + '</h3>' +
-      '<span class="loc-type loc-type--' + l.cat + '">' + esc(l.type) + '</span></div>' +
+    var on = l.i === state.selected;
+    // Two branches in the same city: show the street so they can be told apart
+    var twin = LOCS.some(function (o) { return o !== l && o.name === l.name && o.city === l.city; });
+    var side = [twin ? l.street : l.city !== l.region ? l.city : '', dist != null ? fmtMiles(dist) : ''].filter(Boolean).join(' · ');
+    return '<article class="loc' + (on ? ' is-on' : '') + '" data-i="' + l.i + '" id="loc-' + l.i + '">' +
+      '<div class="loc-head"><h3><button type="button" aria-expanded="' + on + '">' + esc(l.name) + '</button></h3>' +
+      (side ? '<span class="loc-side">' + esc(side) + '</span>' : '') + '</div>' +
       '<p class="loc-addr">' + esc(l.street) + '<br>' + esc(l.city + ', ' + l.state + ' ' + l.zip) + '</p>' +
       '<div class="loc-foot"><a class="loc-phone" href="' + tel(l) + '">' + esc(l.phone) + '</a>' +
-      (dist != null ? '<span class="loc-dist">' + fmtMiles(dist) + '</span>' : '') +
       '<a class="loc-dir" href="' + esc(directions(l)) + '" target="_blank" rel="noopener">Directions</a></div>' +
       '</article>';
   }
@@ -77,10 +80,10 @@
         var inR = items.filter(function (l) { return l.region === r; })
           .sort(function (a, b) { return (a.city + a.name).localeCompare(b.city + b.name); });
         if (!inR.length) return;
-        html += '<h3 class="loc-region">' + esc(r) + ' <span>' + inR.length + '</span></h3>' + inR.map(function (l) { return card(l); }).join('');
+        html += '<h3 class="loc-region">' + esc(r) + '</h3>' + inR.map(function (l) { return card(l); }).join('');
       });
       var label = state.cat === 'store' ? 'Shops' : state.cat === 'restaurant' ? 'Restaurants and bars' : 'Locations';
-      status.textContent = items.length ? label + (state.q ? ' matching “' + state.q + '”' : '') : '';
+      status.textContent = items.length && state.q ? label + ' matching “' + state.q + '”' : '';
     }
     if (!items.length) {
       html = '<p class="loc-empty">No matches for “' + esc(state.q) + '”. Try a city name, a ZIP code, or ' +
@@ -261,7 +264,11 @@
     state.selected = i;
     if (prev != null && prev !== i && markers[prev]) mark(prev, false);
     mark(i, true);
-    list.querySelectorAll('.loc').forEach(function (c) { c.classList.toggle('is-on', +c.getAttribute('data-i') === i); });
+    list.querySelectorAll('.loc').forEach(function (c) {
+      var on = +c.getAttribute('data-i') === i;
+      c.classList.toggle('is-on', on);
+      c.querySelector('button').setAttribute('aria-expanded', on);
+    });
     if (fromMap) {
       var c = document.getElementById('loc-' + i);
       if (c) {
