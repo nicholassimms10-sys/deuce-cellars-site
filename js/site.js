@@ -8,8 +8,9 @@
   }
   function money(n) { return n == null ? '' : '$' + n; }
   function priceTag(item) {
+    if (item.status === 'coming') return '';
     if (item.price) return '<span class="price">' + money(item.price) + '</span>';
-    return '<span class="price price--soon">' + (item.status === 'coming' ? 'Coming soon' : 'Ask for price') + '</span>';
+    return '<span class="price price--soon">' + 'Ask for price' + '</span>';
   }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
@@ -84,16 +85,10 @@
   }
 
   function card(w, full) {
-    var meta = [w.region, w.cases ? w.cases + ' cases' : ''].filter(Boolean).join(' · ');
     return '<article class="wine-card" id="v' + w.year + '">' + tile(w) +
       '<div class="wine-card__body">' +
-      '<h3 class="wine-name">' + esc(wineName(w)) + '</h3>' +
-      '<p class="wine-meta">' + esc(meta) + '</p>' +
-      (w.awards || []).map(function (a) {
-        var text = esc(a.name + ' · ' + a.source);
-        return '<p class="wine-award">' + (a.link ? '<a href="' + esc(a.link) + '" target="_blank" rel="noopener">' + text + '</a>' : text) + '</p>';
-      }).join('') +
-      (full && w.note ? '<p class="wine-note">' + esc(w.note) + '</p>' : '') +
+      '<h3 class="wine-name">' + w.year + '</h3>' +
+      (full && w.short ? '<p class="wine-note">' + esc(w.short) + '</p>' : '') +
       (w.limit ? '<p class="wine-limit">' + esc(w.limit) + '</p>' : '') +
       '<div class="wine-buy">' + priceTag(w) + buyButton(w) + '</div>' +
       '</div></article>';
@@ -123,8 +118,6 @@
       '<div class="vt-tile vt-tile--' + v.years.length + '"><div class="vt-lineup">' + bottles + '</div>' +
       '<span class="vt-count">' + v.years.length + ' bottles</span></div>' +
       '<div class="wine-card__body"><h3 class="wine-name">' + esc(v.name) + '</h3>' +
-      '<p class="wine-meta">' + esc(v.years.join(' · ')) + '</p>' +
-      '<p class="wine-note">' + esc(v.note) + '</p>' +
       (v.limit ? '<p class="wine-limit">' + esc(v.limit) + '</p>' : '') +
       '<div class="wine-buy">' + priceTag(v) + buyButton(v, true) + '</div>' +
       '</div></article>';
@@ -158,7 +151,7 @@
     document.querySelectorAll('[data-purchase-note]').forEach(function (el) {
       el.textContent = D.purchaseMode === 'square'
         ? 'The current release can be purchased through our secure Square checkout. To reserve library vintages and verticals, tap Reserve and we will reply by email to confirm availability. You must be 21 or older to purchase.'
-        : 'To buy, tap Order or call ' + D.phone + '. We confirm availability by email or phone and take payment, then ship to you or set up a pickup. We ship to any state where it is legal to ship wine, and an adult 21 or older must sign for the delivery.';
+        : 'Questions? Call ' + D.phone;
     });
     document.querySelectorAll('[data-email]').forEach(function (el) {
       el.textContent = D.email;
@@ -657,7 +650,7 @@
         : (price ? '<p class="order-lede">' + money(price) + ' a ' + unit + '</p>' : '') +
           '<div class="order-qty">' +
             (one
-              ? '<p class="order-one">1 ' + unit + ' <span>(limit 1 per guest)</span></p><input type="hidden" name="quantity" value="1">'
+              ? '<p class="order-one">1 ' + unit + ' <span>(limit one per guest)</span></p><input type="hidden" name="quantity" value="1">'
               : '<label class="order-field order-field--qty"><span>' + (unit === 'set' ? 'Sets' : 'Bottles') + '</span>' +
                 '<select name="quantity">' + options(12) + '</select></label>') +
             (price ? '<p class="order-total" aria-live="polite"></p>' : '') +
@@ -696,7 +689,7 @@
         address.hidden = !on;
         form.elements.address.required = on;
         fine.textContent = on
-          ? 'Nothing is charged now. Shipping is extra: we’ll email or call with the shipping cost, confirm your order and take payment, then ship it.'
+          ? 'Nothing is charged now. We’ll email or call with the shipping cost and take payment then. We ship where it’s legal, and an adult 21 or older must sign.'
           : 'Nothing is charged now. We’ll email or call to confirm, take payment and set up your pickup.';
       }
       sum(); ship();
